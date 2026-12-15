@@ -56,4 +56,4 @@ I am building MOST out of a passion for technology and learning. If you like the
 
 **Created by [3mmajestic](https://github.com/3mmajestic)** · [Discover FALA too 💙](https://github.com/3mmajestic/Fala)
 
-Copyright © 2026 [3mmajestic](https://github.com/3mmajestic). All rights reserved. The application license has not yet been selected.
+Copyright © 2026 [3mmajestic](https://github.com/3mmajestic).
