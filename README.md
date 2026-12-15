@@ -1,10 +1,18 @@
-# MOST — Official Website
+<p align="center">
+  <img src="assets/most-logo.svg" width="128" height="128" alt="MOST logo">
+</p>
+
+<h1 align="center">MOST</h1>
+
+<div align="center">
 
 **Different devices. One connection.**
 
 English · [Polski](README.pl.md)
 
 [Visit the website](https://3mmajestic.github.io/MOST-Website/) · [Try the interactive demo](https://3mmajestic.github.io/MOST-Website/demo/)
+
+</div>
 
 MOST is an application in development for direct, encrypted file sharing over a local network. The goal is a free, open-source, cross-platform experience without cloud transfers, ads or mandatory accounts.
 
