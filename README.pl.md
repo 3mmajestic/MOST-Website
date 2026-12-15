@@ -1,10 +1,18 @@
-# MOST — Oficjalna strona projektu
+<p align="center">
+  <img src="assets/most-logo.svg" width="128" height="128" alt="MOST logo">
+</p>
+
+<h1 align="center">MOST</h1>
+
+<div align="center">
 
 **Różne urządzenia. Jedno połączenie.**
 
 [English](README.md) · Polski
 
 [Odwiedź stronę](https://3mmajestic.github.io/MOST-Website/) · [Wypróbuj interaktywne demo](https://3mmajestic.github.io/MOST-Website/demo/)
+
+</div>
 
 MOST to rozwijana aplikacja do bezpośredniego, szyfrowanego przesyłania plików w sieci lokalnej. Docelowo ma być darmowa, wieloplatformowa i open source, bez transferów przez chmurę, reklam i obowiązkowych kont.
 
