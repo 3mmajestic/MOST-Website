@@ -10,7 +10,7 @@
 
 **Różne urządzenia. Jedno połączenie.**
 
-![Status: W rozwoju](https://img.shields.io/badge/Status-W%20rozwoju-ff793d?style=flat-square) ![Platforma: Windows — pierwsza](https://img.shields.io/badge/Platforma-Windows%20%E2%80%94%20pierwsza-ff793d?style=flat-square) ![Projekt: Hobbystyczny](https://img.shields.io/badge/Projekt-Hobbystyczny-ff793d?style=flat-square) ![Cena docelowa: Darmowy](https://img.shields.io/badge/Cena%20docelowa-Darmowy-ff793d?style=flat-square)
+![Status: W rozwoju](https://img.shields.io/badge/Status-W%20rozwoju-ff793d?style=flat-square) ![Platforma: Windows — pierwsza](https://img.shields.io/badge/Platforma-Windows%20%E2%80%94%20pierwsza-ff793d?style=flat-square) ![Cena docelowa: Darmowy](https://img.shields.io/badge/Cena%20docelowa-Darmowy-ff793d?style=flat-square)
 
 <table align="center"><tr><td><a href="README.md">🇬🇧 English</a></td><td><strong>🇵🇱 Polski ✓</strong></td></tr></table>
 
