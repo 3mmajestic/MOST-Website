@@ -56,4 +56,4 @@ Tworzę MOST-a z pasji do technologii i chęci nauki. Jeśli podoba Ci się ten 
 
 **Created by [3mmajestic](https://github.com/3mmajestic)** · [Poznaj także FALĘ 💙](https://github.com/3mmajestic/Fala)
 
-Copyright © 2026 [3mmajestic](https://github.com/3mmajestic). Wszelkie prawa zastrzeżone. Licencja aplikacji nie została jeszcze wybrana.
+Copyright © 2026 [3mmajestic](https://github.com/3mmajestic).
