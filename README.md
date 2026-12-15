@@ -10,6 +10,8 @@
 
 **Different devices. One connection.**
 
+![Status: In development](https://img.shields.io/badge/Status-In%20development-ff793d?style=flat-square) ![Platform: Windows first](https://img.shields.io/badge/Platform-Windows%20first-ff793d?style=flat-square) ![Project: Hobby](https://img.shields.io/badge/Project-Hobby-ff793d?style=flat-square) ![Planned price: Free](https://img.shields.io/badge/Planned%20price-Free-ff793d?style=flat-square)
+
 <table align="center"><tr><td><strong>🇬🇧 English ✓</strong></td><td><a href="README.pl.md">🇵🇱 Polski</a></td></tr></table>
 
 [Visit the website](https://3mmajestic.github.io/MOST-Website/) · [Try the interactive demo](https://3mmajestic.github.io/MOST-Website/demo/)
@@ -18,11 +20,21 @@
 
 MOST is an application in development for direct, encrypted file sharing over a local network. The goal is a free, open-source, cross-platform experience without cloud transfers, ads or mandatory accounts.
 
-## About the project
+## Key features
 
-MOST is an independent, non-commercial hobby project by 3mmajestic. The goal is to keep the app free, without subscriptions, and publish its source code under an open-source license.
+| Feature | Status |
+| --- | --- |
+| Local network transfers | Experimental |
+| Encrypted connections | Experimental |
+| No cloud, ads or mandatory accounts | Design goal |
+| Free app, no subscriptions | Project goal |
+| Open source and multiple platforms | Planned |
 
-The project is in development with no fixed release date. Security and privacy are priorities, but the app has not undergone an independent security audit.
+## Development status
+
+MOST is an independent, non-commercial hobby project with no fixed release date. Security and privacy are priorities, but the app has not undergone an independent security audit.
+
+Latest information: [roadmap](https://3mmajestic.github.io/MOST-Website/roadmap/).
 
 ## Website and demo
 
@@ -36,6 +48,12 @@ The [demo](https://3mmajestic.github.io/MOST-Website/demo/) showcases the GUI 2.
 
 HTML, CSS and JavaScript. Published through GitHub Pages from the `main` branch.
 
+## A note from the author
+
+I am building MOST out of a passion for technology and learning. If you like the project, consider leaving a star ⭐ — it is a simple way to support its development.
+
 ---
+
+**Created by [3mmajestic](https://github.com/3mmajestic)** · [Discover FALA too 💙](https://github.com/3mmajestic/Fala)
 
 Copyright © 2026 [3mmajestic](https://github.com/3mmajestic). All rights reserved. The application license has not yet been selected.
