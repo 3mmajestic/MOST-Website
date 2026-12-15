@@ -8,6 +8,10 @@ English · [Polski](README.pl.md)
 
 MOST is an application in development for direct, encrypted file sharing over a local network. The goal is a free, open-source, cross-platform experience without cloud transfers, ads or mandatory accounts.
 
+## A personal hobby project
+
+MOST is a purely hobby-driven, independent and non-commercial project by 3mmajestic, created out of passion for technology and learning, with no intention of making money from the application. The goal is to keep MOST free, open source and free of ads, subscriptions and mandatory accounts. Security and privacy are core priorities: direct local transfers and encryption are designed to protect users' files. The software is still experimental and has not undergone an independent security audit; absolute security cannot be guaranteed. The source code is intended to become public under an open-source license once the project is ready. Development takes place in spare time, without fixed release dates.
+
 ## GUI 2.0 — a new visual direction
 
 The latest design concept introduces a dark interface, orange accents, subtle waves, a sidebar, a dedicated drag-and-drop area and redesigned nearby-device cards. History, Quick Drop and appearance controls are shown as design concepts, not confirmed released features.
