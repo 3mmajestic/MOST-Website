@@ -2,7 +2,12 @@
   <img src="assets/most-logo.svg" width="128" height="128" alt="MOST logo">
 </p>
 
-<h1 align="center">MOST</h1>
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/most-wordmark-dark.svg">
+    <img src="assets/most-wordmark-light.svg" width="260" height="76" alt="MOST.">
+  </picture>
+</h1>
 
 <div align="center">
 
