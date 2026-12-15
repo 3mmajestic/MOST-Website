@@ -10,7 +10,7 @@
 
 **Różne urządzenia. Jedno połączenie.**
 
-[English](README.md) · Polski
+<table align="center"><tr><td><a href="README.md">🇬🇧 English</a></td><td><strong>🇵🇱 Polski ✓</strong></td></tr></table>
 
 [Odwiedź stronę](https://3mmajestic.github.io/MOST-Website/) · [Wypróbuj interaktywne demo](https://3mmajestic.github.io/MOST-Website/demo/)
 
