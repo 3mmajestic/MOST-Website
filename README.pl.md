@@ -10,6 +10,8 @@
 
 **Różne urządzenia. Jedno połączenie.**
 
+![Status: W rozwoju](https://img.shields.io/badge/Status-W%20rozwoju-ff793d?style=flat-square) ![Platforma: Windows — pierwsza](https://img.shields.io/badge/Platforma-Windows%20%E2%80%94%20pierwsza-ff793d?style=flat-square) ![Projekt: Hobbystyczny](https://img.shields.io/badge/Projekt-Hobbystyczny-ff793d?style=flat-square) ![Cena docelowa: Darmowy](https://img.shields.io/badge/Cena%20docelowa-Darmowy-ff793d?style=flat-square)
+
 <table align="center"><tr><td><a href="README.md">🇬🇧 English</a></td><td><strong>🇵🇱 Polski ✓</strong></td></tr></table>
 
 [Odwiedź stronę](https://3mmajestic.github.io/MOST-Website/) · [Wypróbuj interaktywne demo](https://3mmajestic.github.io/MOST-Website/demo/)
@@ -18,11 +20,21 @@
 
 MOST to rozwijana aplikacja do bezpośredniego, szyfrowanego przesyłania plików w sieci lokalnej. Docelowo ma być darmowa, wieloplatformowa i open source, bez transferów przez chmurę, reklam i obowiązkowych kont.
 
-## O projekcie
+## Najważniejsze cechy
 
-MOST to niezależny, niekomercyjny projekt hobbystyczny 3mmajestic. Docelowo aplikacja ma być darmowa, bez abonamentów, a jej kod źródłowy publicznie dostępny na licencji open source.
+| Funkcja | Status |
+| --- | --- |
+| Transfery w sieci lokalnej | Eksperymentalne |
+| Szyfrowanie połączeń | Eksperymentalne |
+| Bez chmury, reklam i obowiązkowych kont | Założenie projektu |
+| Darmowa aplikacja, bez abonamentów | Cel projektu |
+| Open source i wiele platform | Planowane |
 
-Projekt jest w fazie rozwoju, bez ustalonej daty premiery. Bezpieczeństwo i prywatność są priorytetami, jednak aplikacja nie przeszła niezależnego audytu bezpieczeństwa.
+## Status rozwoju
+
+MOST jest niezależnym projektem hobbystycznym, bez nastawienia na zysk i bez ustalonej daty premiery. Bezpieczeństwo i prywatność są priorytetami, jednak aplikacja nie przeszła niezależnego audytu bezpieczeństwa.
+
+Aktualne informacje: [roadmapa](https://3mmajestic.github.io/MOST-Website/roadmap/).
 
 ## Strona i demo
 
@@ -36,6 +48,12 @@ To repozytorium zawiera stronę internetową MOST-a, nie kod aplikacji.
 
 HTML, CSS i JavaScript. Publikacja przez GitHub Pages z gałęzi `main`.
 
+## Wiadomość od autora
+
+Tworzę MOST-a z pasji do technologii i chęci nauki. Jeśli podoba Ci się ten projekt, możesz zostawić gwiazdkę ⭐ — to miły sposób na wsparcie jego rozwoju.
+
 ---
+
+**Created by [3mmajestic](https://github.com/3mmajestic)** · [Poznaj także FALĘ 💙](https://github.com/3mmajestic/Fala)
 
 Copyright © 2026 [3mmajestic](https://github.com/3mmajestic). Wszelkie prawa zastrzeżone. Licencja aplikacji nie została jeszcze wybrana.
