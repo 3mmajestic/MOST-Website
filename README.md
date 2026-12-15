@@ -10,7 +10,7 @@
 
 **Different devices. One connection.**
 
-![Status: In development](https://img.shields.io/badge/Status-In%20development-ff793d?style=flat-square) ![Platform: Windows first](https://img.shields.io/badge/Platform-Windows%20first-ff793d?style=flat-square) ![Project: Hobby](https://img.shields.io/badge/Project-Hobby-ff793d?style=flat-square) ![Planned price: Free](https://img.shields.io/badge/Planned%20price-Free-ff793d?style=flat-square)
+![Status: In development](https://img.shields.io/badge/Status-In%20development-ff793d?style=flat-square) ![Platform: Windows first](https://img.shields.io/badge/Platform-Windows%20first-ff793d?style=flat-square) ![Planned price: Free](https://img.shields.io/badge/Planned%20price-Free-ff793d?style=flat-square)
 
 <table align="center"><tr><td><strong>🇬🇧 English ✓</strong></td><td><a href="README.pl.md">🇵🇱 Polski</a></td></tr></table>
 
