@@ -1,8 +1,5 @@
-<p align="center">
-  <img src="assets/most-logo.svg" width="128" height="128" alt="MOST logo">
-</p>
-
 <h1 align="center">
+  <img src="assets/most-logo.svg" width="76" height="76" alt="MOST logo">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/most-wordmark-dark.svg">
     <img src="assets/most-wordmark-light.svg" width="260" height="76" alt="MOST.">
