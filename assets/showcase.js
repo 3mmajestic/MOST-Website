@@ -303,7 +303,7 @@ function language(value){
   lang=value
   document.documentElement.lang=lang
   document.querySelectorAll('[data-pl][data-en]').forEach(n=>{n.textContent=n.dataset[lang]})
-  document.title=demo?t('MOST — Interaktywne demo GUI 2.0','MOST — Interactive GUI 2.0 demo'):t('MOST — Różne urządzenia. Jedno połączenie.','MOST — Different devices. One connection.')
+  document.title=demo?t('MOST — Interaktywne demo GUI 2.0','MOST — Interactive GUI 2.0 demo'):t('MOST — Pliki. Bez granic.','MOST — Files. Without borders.')
   $('#lang').textContent=t('EN','PL')
   try{localStorage.setItem('most-language',lang)}catch{}
   updateMotion();render(false);renderLog()
