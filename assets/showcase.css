@@ -322,4 +322,4 @@ body:has(.demo-dialog){overflow:hidden}
 @media(prefers-reduced-motion:reduce){.platform-card,.platform-card:before,.platform-card-arrow{transition:none!important}}
 
 /* Preserve the supplied Android mark's original tall proportions. */
-.platform-icon .android-logo{display:block;width:34px;height:34px;object-fit:contain}
+.platform-icon .android-logo{display:block;width:30px;height:30px;object-fit:contain}
