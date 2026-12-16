@@ -403,5 +403,5 @@ body:has(.demo-dialog){overflow:hidden}
  .home .feature-card:hover{transform:none}
 }
 
-/* Platform cards now occupy the full section after removing the redundant intro copy. */
-.home #platforms{display:block}
+/* Keep the platform intro beside the two platform cards. */
+.home #platforms{display:grid}
