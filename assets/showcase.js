@@ -309,6 +309,35 @@ function language(value){
   updateMotion();render(false);renderLog()
   if(!demo)controls()
 }
+const devlogTabs=Array.from(document.querySelectorAll('[data-platform-tab]'))
+const devlogPanels=Array.from(document.querySelectorAll('[data-platform-panel]'))
+function selectDevlogPlatform(platform,moveFocus=false){
+  const selected=devlogTabs.find(tab=>tab.dataset.platformTab===platform)
+  if(!selected)return
+  devlogTabs.forEach(tab=>{
+    const active=tab===selected
+    tab.setAttribute('aria-selected',String(active))
+    tab.tabIndex=active?0:-1
+  })
+  devlogPanels.forEach(panel=>{panel.hidden=panel.dataset.platformPanel!==platform})
+  if(moveFocus)selected.focus()
+}
+if(devlogTabs.length){
+  devlogTabs.forEach((tab,index)=>{
+    tab.addEventListener('click',()=>selectDevlogPlatform(tab.dataset.platformTab))
+    tab.addEventListener('keydown',event=>{
+      let next=index
+      if(event.key==='ArrowRight')next=(index+1)%devlogTabs.length
+      else if(event.key==='ArrowLeft')next=(index-1+devlogTabs.length)%devlogTabs.length
+      else if(event.key==='Home')next=0
+      else if(event.key==='End')next=devlogTabs.length-1
+      else return
+      event.preventDefault()
+      selectDevlogPlatform(devlogTabs[next].dataset.platformTab,true)
+    })
+  })
+  selectDevlogPlatform('windows')
+}
 $('#lang').onclick=()=>language(lang==='pl'?'en':'pl')
 $('#motion-toggle').onclick=()=>{motionPaused=!motionPaused;updateMotion()}
 const meter=$('.scroll-meter')

@@ -271,3 +271,29 @@ body:has(.demo-dialog){overflow:hidden}
 .demo .device:hover .hardware{transform:translateY(-3px) scale(1.05)}
 .window.paused .picked .ic{animation:none}
 @media(prefers-reduced-motion:reduce){.demo .device:hover .hardware,.cta:hover,.primary:hover,.device:hover{transform:none!important}}
+
+/* Platform switcher for the development log */
+.devlog-content{min-width:0}
+.devlog-tabs{display:flex;gap:8px;width:max-content;max-width:100%;margin:0 0 24px;padding:5px;background:#15161a;border:1px solid var(--rule);border-radius:14px}
+.devlog-tab{min-width:148px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:11px 16px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--grey);font:inherit;text-align:left;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.devlog-tab:hover{border-color:#ff793d66;transform:translateY(-1px)}
+.devlog-tab strong{font-size:15px;color:var(--text)}
+.devlog-tab small{font-size:11px;color:var(--grey);letter-spacing:.02em}
+.devlog-tab[aria-selected=true]{background:linear-gradient(115deg,#ffb787,#ff8a4c);color:#28160c;box-shadow:0 8px 26px #df59181a}
+.devlog-tab[aria-selected=true] strong,.devlog-tab[aria-selected=true] small{color:#28160c}
+.devlog-tab:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.devlog-panel[hidden]{display:none!important}
+.devlog-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.devlog-version,.devlog-badge{display:inline-flex;align-items:center;padding:6px 10px;border:1px solid var(--rule);border-radius:999px;font:11px/1.4 ui-monospace,monospace;letter-spacing:.04em}
+.devlog-version{color:var(--ink);background:#ff793d0b}
+.devlog-badge{color:var(--grey);background:#ffffff05}
+.devlog-badge-confirmed{color:#9ed8b2;border-color:#9ed8b244;background:#9ed8b20c}
+.devlog-intro{max-width:790px;margin:0 0 24px;color:var(--text);font-size:17px;line-height:1.7}
+.devlog-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 30px}
+.devlog-fact{min-width:0;padding:16px;border:1px solid var(--rule);border-radius:14px;background:#15161a}
+.devlog-fact small{display:block;margin-bottom:8px;color:var(--ink);font-size:11px;font-weight:680;letter-spacing:.08em;text-transform:uppercase}
+.devlog-fact p{color:var(--grey);font-size:13px;line-height:1.6}
+.devlog-note{margin-top:20px;padding:14px 16px;border:1px solid #ff793d44;border-radius:12px;background:#ff793d0b;color:var(--grey);font-size:13px;line-height:1.65}
+.devlog-note strong{color:var(--text);margin-right:5px}
+@media(max-width:780px){.devlog-facts{grid-template-columns:1fr}.devlog-intro{font-size:16px}}
+@media(max-width:590px){.devlog-tabs{width:100%}.devlog-tab{flex:1;min-width:0;padding:10px 12px}}
