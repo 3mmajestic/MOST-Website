@@ -10,7 +10,7 @@
 
 **Different devices. One connection.**
 
-![Status: In development](https://img.shields.io/badge/Status-In%20development-ff793d?style=flat-square) ![Platform: Windows first](https://img.shields.io/badge/Platform-Windows%20first-ff793d?style=flat-square) ![Planned price: Free](https://img.shields.io/badge/Planned%20price-Free-ff793d?style=flat-square)
+![Status: In development](https://img.shields.io/badge/Status-In%20development-ff793d?style=flat-square) ![Platforms: Windows + Android](https://img.shields.io/badge/Platforms-Windows%20%2B%20Android-ff793d?style=flat-square) ![Planned price: Free](https://img.shields.io/badge/Planned%20price-Free-ff793d?style=flat-square)
 
 <table align="center"><tr><td><strong>🇬🇧 English ✓</strong></td><td><a href="README.pl.md">🇵🇱 Polski</a></td></tr></table>
 
@@ -40,7 +40,7 @@ Latest information: [roadmap](https://3mmajestic.github.io/MOST-Website/roadmap/
 
 This repository contains the MOST website, not the application source code.
 
-The [demo](https://3mmajestic.github.io/MOST-Website/demo/) showcases the GUI 2.0 concept and simulates connections and transfers — it does not transfer real files.
+The [demo](https://3mmajestic.github.io/MOST-Website/demo/) showcases the GUI 2.0 concept and simulates connections and transfers - it does not transfer real files.
 
 [Roadmap](https://3mmajestic.github.io/MOST-Website/roadmap/) · [FAQ](https://3mmajestic.github.io/MOST-Website/faq/) · [Security](https://3mmajestic.github.io/MOST-Website/security/) · [Privacy](https://3mmajestic.github.io/MOST-Website/privacy/)
 
@@ -50,7 +50,7 @@ HTML, CSS and JavaScript. Published through GitHub Pages from the `main` branch.
 
 ## A note from the author
 
-I am building MOST out of a passion for technology and learning. If you like the project, consider leaving a star ⭐ — it is a simple way to support its development.
+I am building MOST out of a passion for technology and learning. If you like the project, consider leaving a star ⭐ - it is a simple way to support its development.
 
 ---
 

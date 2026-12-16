@@ -10,7 +10,7 @@
 
 **Różne urządzenia. Jedno połączenie.**
 
-![Status: W rozwoju](https://img.shields.io/badge/Status-W%20rozwoju-ff793d?style=flat-square) ![Platforma: Windows — pierwsza](https://img.shields.io/badge/Platforma-Windows%20%E2%80%94%20pierwsza-ff793d?style=flat-square) ![Cena docelowa: Darmowy](https://img.shields.io/badge/Cena%20docelowa-Darmowy-ff793d?style=flat-square)
+![Status: W rozwoju](https://img.shields.io/badge/Status-W%20rozwoju-ff793d?style=flat-square) ![Platformy: Windows + Android](https://img.shields.io/badge/Platformy-Windows%20%2B%20Android-ff793d?style=flat-square) ![Cena docelowa: Darmowy](https://img.shields.io/badge/Cena%20docelowa-Darmowy-ff793d?style=flat-square)
 
 <table align="center"><tr><td><a href="README.md">🇬🇧 English</a></td><td><strong>🇵🇱 Polski ✓</strong></td></tr></table>
 
@@ -40,7 +40,7 @@ Aktualne informacje: [roadmapa](https://3mmajestic.github.io/MOST-Website/roadma
 
 To repozytorium zawiera stronę internetową MOST-a, nie kod aplikacji.
 
-[Demo](https://3mmajestic.github.io/MOST-Website/demo/) prezentuje koncepcję GUI 2.0 i symuluje połączenia oraz transfery — nie przesyła rzeczywistych plików.
+[Demo](https://3mmajestic.github.io/MOST-Website/demo/) prezentuje koncepcję GUI 2.0 i symuluje połączenia oraz transfery - nie przesyła rzeczywistych plików.
 
 [Roadmapa](https://3mmajestic.github.io/MOST-Website/roadmap/) · [FAQ](https://3mmajestic.github.io/MOST-Website/faq/) · [Bezpieczeństwo](https://3mmajestic.github.io/MOST-Website/security/) · [Prywatność](https://3mmajestic.github.io/MOST-Website/privacy/)
 
@@ -50,7 +50,7 @@ HTML, CSS i JavaScript. Publikacja przez GitHub Pages z gałęzi `main`.
 
 ## Wiadomość od autora
 
-Tworzę MOST-a z pasji do technologii i chęci nauki. Jeśli podoba Ci się ten projekt, możesz zostawić gwiazdkę ⭐ — to miły sposób na wsparcie jego rozwoju.
+Tworzę MOST-a z pasji do technologii i chęci nauki. Jeśli podoba Ci się ten projekt, możesz zostawić gwiazdkę ⭐ - to miły sposób na wsparcie jego rozwoju.
 
 ---
 
