@@ -325,7 +325,7 @@ body:has(.demo-dialog){overflow:hidden}
 .platform-icon .android-logo{display:block;width:30px;height:30px;object-fit:contain}
 
 
-/* Homepage refresh — retain the original MOST identity and interactive GUI preview. */
+/* Homepage refresh - retain the original MOST identity and interactive GUI preview. */
 .home .navlinks{gap:clamp(12px,1.55vw,27px);font-size:clamp(12px,.95vw,15px)}
 .home .site-section{padding:clamp(58px,7vw,100px) 0;border-top:1px solid var(--rule)}
 .home .section-heading{max-width:740px;margin:0 0 34px}
@@ -361,13 +361,6 @@ body:has(.demo-dialog){overflow:hidden}
 .home .privacy-check{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#9ed8b216;color:#9ed8b2;font-weight:800}
 .home .privacy-item strong{display:block;font-size:13px;margin:1px 0 4px}
 .home .privacy-item p{font-size:11px;line-height:1.65}
-.home .faq-list{max-width:900px;border-top:1px solid var(--rule)}
-.home .faq-list details{border-bottom:1px solid var(--rule);padding:0 4px}
-.home .faq-list summary{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:19px 0;color:var(--paper);font-size:14px;font-weight:650;list-style:none}
-.home .faq-list summary::-webkit-details-marker{display:none}
-.home .faq-list summary:after{content:"+";font-size:22px;line-height:1;color:var(--ink);font-weight:400}
-.home .faq-list details[open] summary:after{content:"−"}
-.home .faq-list details p{max-width:780px;padding:0 30px 19px 0;font-size:12px;line-height:1.8}
 .home .final-cta{padding-top:30px;border-top:0}
 .home .cta-panel{padding:clamp(28px,5vw,62px);border:1px solid #ffab7b44;border-radius:22px;background:radial-gradient(ellipse at 92% 0%,#ff793d20,transparent 52%),linear-gradient(145deg,#1c1e23,#15161a)}
 .home .cta-panel .eyebrow{margin-bottom:15px}
@@ -394,7 +387,6 @@ body:has(.demo-dialog){overflow:hidden}
  .home .section-heading h2,.home .how-intro h2,.home .privacy-copy h2,.home .cta-panel h2{font-size:34px}
  .home .section-heading p,.home .how-intro>p,.home .privacy-copy>p,.home .cta-panel>p{font-size:13px}
  .home .privacy-list{padding:8px 16px}
- .home .faq-list summary{font-size:13px;padding:16px 0}
  .home .cta-panel{padding:25px 20px}
  .home .cta-panel .actions{align-items:flex-start;flex-direction:column}
 }
