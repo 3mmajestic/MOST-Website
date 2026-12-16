@@ -323,3 +323,82 @@ body:has(.demo-dialog){overflow:hidden}
 
 /* Preserve the supplied Android mark's original tall proportions. */
 .platform-icon .android-logo{display:block;width:30px;height:30px;object-fit:contain}
+
+
+/* Homepage refresh — retain the original MOST identity and interactive GUI preview. */
+.home .navlinks{gap:clamp(12px,1.55vw,27px);font-size:clamp(12px,.95vw,15px)}
+.home .site-section{padding:clamp(58px,7vw,100px) 0;border-top:1px solid var(--rule)}
+.home .section-heading{max-width:740px;margin:0 0 34px}
+.home .section-heading .eyebrow{margin-bottom:13px}
+.home .section-heading h2,.home .how-intro h2,.home .privacy-copy h2,.home .cta-panel h2{font-size:clamp(34px,4.25vw,58px);margin:0 0 18px;letter-spacing:-.05em}
+.home .section-heading p,.home .how-intro>p,.home .privacy-copy>p,.home .cta-panel>p{max-width:680px;line-height:1.8;font-size:15px}
+.home .feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.home .feature-card{min-width:0;min-height:218px;padding:24px;border:1px solid var(--rule);border-radius:17px;background:linear-gradient(145deg,#1b1d22,#15161a);transition:transform .22s,border-color .22s,box-shadow .22s}
+.home .feature-card:hover{transform:translateY(-3px);border-color:#ffab7b77;box-shadow:0 12px 34px #ff793d0d}
+.home .feature-icon{display:grid;place-items:center;width:43px;height:43px;margin-bottom:19px;border:1px solid #ffab7b2c;border-radius:12px;background:#ffab7b12;color:var(--ink)}
+.home .feature-icon .ic{width:21px;height:21px}
+.home .feature-card h3{font-size:19px;letter-spacing:-.035em;margin:0 0 9px}
+.home .feature-card p{font-size:12px;line-height:1.75;color:var(--grey)}
+.home .how-section{display:grid;grid-template-columns:.78fr 1.22fr;gap:7%;align-items:start}
+.home .how-intro .eyebrow,.home .privacy-copy .eyebrow{margin-bottom:14px}
+.home .how-intro>p{max-width:430px}
+.home .steps-list{display:grid;gap:12px}
+.home .how-step{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:19px;border:1px solid var(--rule);border-radius:15px;background:#191b20}
+.home .step-number{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#ffab7b16;color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums}
+.home .how-step h3{font-size:17px;margin:1px 0 7px}
+.home .how-step p{font-size:12px;line-height:1.7}
+.home .prototype-note{padding:14px 16px;border:1px solid #ffab7b42;border-radius:12px;background:#ffab7b0b;color:var(--grey);font-size:12px;line-height:1.7}
+.home .prototype-note strong{color:var(--paper);margin-right:5px}
+.home .development{scroll-margin-top:94px}
+.home .privacy-section{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
+.home .privacy-copy h2{margin-bottom:18px}
+.home .privacy-callout{margin-top:22px;padding:20px;border:1px solid #ffab7b44;border-radius:15px;background:#ffab7b0b}
+.home .privacy-callout strong{font-size:17px;line-height:1.35;display:block}
+.home .privacy-callout p{font-size:12px;line-height:1.75;margin-top:8px}
+.home .privacy-list{padding:12px 22px;border:1px solid var(--rule);border-radius:18px;background:linear-gradient(145deg,#1b1d22,#15161a)}
+.home .privacy-item{display:flex;align-items:flex-start;gap:13px;padding:16px 0;border-bottom:1px solid #ffffff12}
+.home .privacy-item:last-child{border-bottom:0}
+.home .privacy-check{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#9ed8b216;color:#9ed8b2;font-weight:800}
+.home .privacy-item strong{display:block;font-size:13px;margin:1px 0 4px}
+.home .privacy-item p{font-size:11px;line-height:1.65}
+.home .faq-list{max-width:900px;border-top:1px solid var(--rule)}
+.home .faq-list details{border-bottom:1px solid var(--rule);padding:0 4px}
+.home .faq-list summary{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:19px 0;color:var(--paper);font-size:14px;font-weight:650;list-style:none}
+.home .faq-list summary::-webkit-details-marker{display:none}
+.home .faq-list summary:after{content:"+";font-size:22px;line-height:1;color:var(--ink);font-weight:400}
+.home .faq-list details[open] summary:after{content:"−"}
+.home .faq-list details p{max-width:780px;padding:0 30px 19px 0;font-size:12px;line-height:1.8}
+.home .final-cta{padding-top:30px;border-top:0}
+.home .cta-panel{padding:clamp(28px,5vw,62px);border:1px solid #ffab7b44;border-radius:22px;background:radial-gradient(ellipse at 92% 0%,#ff793d20,transparent 52%),linear-gradient(145deg,#1c1e23,#15161a)}
+.home .cta-panel .eyebrow{margin-bottom:15px}
+.home .cta-panel>p{max-width:620px}
+.home .cta-panel .actions{margin-top:25px}
+.home .cta-panel .actions>a:not(.cta){padding:12px 0}
+.home #features,.home #how,.home #platforms,.home #privacy,.home #faq{scroll-margin-top:94px}
+@media(max-width:1050px){
+ .home .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home .how-section{grid-template-columns:1fr;gap:28px}
+ .home .how-intro>p{max-width:650px}
+}
+@media(max-width:780px){
+ .home .privacy-section{grid-template-columns:1fr;gap:26px}
+ .home .feature-card{min-height:0}
+ .home .site-section{padding-block:58px}
+ .home .development{grid-template-columns:1fr;gap:26px}
+}
+@media(max-width:590px){
+ .home .feature-grid{grid-template-columns:1fr;gap:11px}
+ .home .feature-card{padding:20px}
+ .home .how-step{padding:15px;grid-template-columns:39px 1fr;gap:12px}
+ .home .step-number{width:38px;height:38px}
+ .home .section-heading h2,.home .how-intro h2,.home .privacy-copy h2,.home .cta-panel h2{font-size:34px}
+ .home .section-heading p,.home .how-intro>p,.home .privacy-copy>p,.home .cta-panel>p{font-size:13px}
+ .home .privacy-list{padding:8px 16px}
+ .home .faq-list summary{font-size:13px;padding:16px 0}
+ .home .cta-panel{padding:25px 20px}
+ .home .cta-panel .actions{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+ .home .feature-card{transition:none!important}
+ .home .feature-card:hover{transform:none}
+}
