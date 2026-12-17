@@ -32,6 +32,10 @@ MOST to rozwijana aplikacja do bezpośredniego, szyfrowanego przesyłania plikó
 
 ## Status rozwoju
 
+Windows 0.1.3-dev i Android 0.3.3-dev przeszły łącznie 168 testów automatycznych. Wcześniejsze wersje przesłały pliki w obie strony na fizycznych urządzeniach. Najnowsze kompilacje wymagają jeszcze takiej próby.
+
+Obie aplikacje przesyłają dane fragmentami. Aby przesłać plik większy niż 16 MiB, zaktualizuj oba urządzenia. Po zerwaniu połączenia zacznij przesyłać przerwany plik od początku.
+
 MOST jest niezależnym projektem hobbystycznym, bez nastawienia na zysk i bez ustalonej daty premiery. Bezpieczeństwo i prywatność są priorytetami, jednak aplikacja nie przeszła niezależnego audytu bezpieczeństwa.
 
 Aktualne informacje: [roadmapa](https://3mmajestic.github.io/MOST-Website/roadmap/).

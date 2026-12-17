@@ -67,9 +67,9 @@ function home(){
   let body
   if(!sending)body=picture(1)+`<h3>${online?t('Czekam na plik','Waiting for a file'):t('Wykrywanie wyłączone','Discovery off')}</h3><p>${esc(name)} · 192.168.1.10</p>`+
     (online?primary('incoming',t('Symuluj odbiór','Simulate incoming file'),'receive'):primary('discover',t('Włącz wykrywanie','Enable discovery'),'wifi'))
-  else if(!selected.length)body=svg('folderPic','folderPic')+`<h3>${t('Przeciągnij pliki tutaj','Drop files here')}</h3><p>${t('Jeden plik na sesję · do 16 MiB','One file per session · up to 16 MiB')}</p>`+primary('pick',t('Wybierz pliki','Choose files'),'plus')
+  else if(!selected.length)body=svg('folderPic','folderPic')+`<h3>${t('Przeciągnij pliki tutaj','Drop files here')}</h3><p>${t('Kolejka plików · symulacja','File queue · simulation')}</p>`+primary('pick',t('Wybierz pliki','Choose files'),'plus')
   else body=`<div class="picked">${icon('file')}<b>${fileNames()}</b></div><p>${number(size())} MiB · ${t('Wybierz urządzenie poniżej','Choose a device below')}</p>
-    ${selected.length>1||size()>16?'<p>'+t('Wiele plików lub plik powyżej 16 MiB tylko w symulacji.','Multiple files or over 16 MiB are simulation only.')+'</p>':''}
+    ${selected.length>1?'<p>'+t('W aplikacji pliki są wysyłane po kolei.','The app sends queued files one at a time.')+'</p>':''}
     <div class="row">${ghost('pick',t('Zmień wybór','Edit selection'))}${ghost('remove',t('Usuń','Remove'))}</div>`
   return heading+`<div class="drop">${prefs[4]?waves:''}<div class="center">${body}</div></div>
   <div class="near"><h3>${t('Urządzenia w pobliżu','Nearby devices')}</h3>${button('refresh',icon('reload')+t('Odśwież','Refresh'))}</div>
