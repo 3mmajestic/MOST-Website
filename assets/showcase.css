@@ -401,3 +401,53 @@ body:has(.demo-dialog){overflow:hidden}
 .platform-ios .platform-card-state{color:var(--ink);border-color:#ffab7b55;background:#ffab7b0c}
 @media(min-width:960px){.platform-picker{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:591px) and (max-width:959px){.platform-ios{grid-column:1/-1}}
+
+/* The phone tour and interactive demo share the same transfer state. */
+#app.phone-mode{max-width:430px;margin-inline:auto;border-radius:26px;container-type:normal;min-height:0}
+#app .phone{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;height:clamp(430px,82svh,730px);min-height:0;font-size:14px}
+.home #app .phone{height:605px;font-size:13px}
+.phone-head,.phone-nav,.phone-brand,.phone-tab,.phone-history{display:flex;align-items:center}
+.phone-head{padding:10px 14px;justify-content:space-between;gap:8px}
+.phone-head .avail{font-size:11px;min-height:44px;text-align:right}
+.phone-brand{gap:7px;min-height:44px;font-size:20px;letter-spacing:-.06em}
+.phone-brand em{color:var(--highlight);font-style:normal}
+.phone-brand .ic{width:29px;height:29px}
+.phone-body{overflow:auto;position:relative;isolation:isolate;padding:8px 14px 14px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overflow-wrap:anywhere}
+.phone-body>.waveart{height:310px;top:80px;opacity:.38}
+#app .phone .title h2{font-size:1.75em}
+#app .phone .title p{max-width:none;font-size:.95em;margin-top:5px}
+#app .phone .drop{border-radius:18px;margin:16px 0;padding:16px 7px;min-height:200px;background:color-mix(in srgb,var(--pad) 78%,transparent)}
+#app .phone .folderPic{width:82px;height:68px}
+.phone-art{width:42px;height:60px;color:var(--highlight)}
+#app .phone .near{margin:12px 0 6px;gap:4px;font-size:.92em}
+.phone .near button{min-height:44px}
+#app .phone .devices{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:0}
+#app .phone .device{padding:10px 12px;gap:14px;border-radius:15px}
+#app .phone .hardware{width:60px;height:46px}
+#app .phone .device b{max-width:none}
+.phone-nav{background:var(--side);border-top:1px solid var(--line);padding:6px 2px}
+.phone-tab{flex:1;flex-direction:column;gap:4px;min-height:56px;color:var(--muted);font-size:12px}
+.phone-tab .ic{width:54px;height:28px;padding:4px;border-radius:18px}
+.phone-tab[aria-current]{color:var(--text)}
+.phone-tab[aria-current] .ic{background:var(--warm);color:var(--highlight)}
+#app .phone-history{background:var(--card);width:100%;margin-bottom:16px;padding:14px;color:var(--highlight);gap:10px;justify-content:start}
+.phone-history .ic:last-child{margin-left:auto}
+.phone .setting{gap:8px;padding:12px 9px}
+.phone .setting input,.phone .setting select{min-width:0}
+.phone .row{flex-wrap:wrap;justify-content:center}
+#app.phone-mode .shade{font-size:14px;padding:10px;grid-template-columns:minmax(0,1fr)}
+#app.phone-mode .dialog{padding:28px 14px 18px;max-width:390px;overflow-wrap:anywhere}
+#app.phone-mode .code{font-size:clamp(13px,4vw,18px);letter-spacing:.02em;white-space:nowrap}
+#app.phone-mode .dialog .row{gap:8px;margin-top:14px}
+#app.phone-mode .dialog .row button{flex:1;min-width:100px;padding:10px 6px;min-height:44px}
+.demo #app.phone-mode .shade{position:fixed;inset:0;z-index:20;overflow:auto;align-items:safe center}
+@media(max-height:540px){.demo #app .phone{height:88svh;min-height:290px}.demo .phone-head{padding-block:1px}.demo .phone-nav{padding-block:0}}
+.demo-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+#preview-phone{font-size:14px;padding:12px 15px;border-radius:10px;border:1px solid var(--rule)}
+#preview-phone:hover,#preview-phone[aria-pressed=true]{color:var(--ink);background:#ffab7b14;border-color:#ffab7b80}
+@media(max-width:760px),(pointer:coarse) and (max-height:540px){#preview-phone{display:none}}
+#app.phone-mode .phone-head button,#app.phone-mode .phone-nav button{cursor:pointer}
+#app.phone-mode .phone .device>.ic{width:26px;height:26px}
+#app.phone-mode .phone .device b{font-size:14px}
+#app.phone-mode .phone .setting button{min-height:40px}
+#app.phone-mode .dialog .sample{padding:12px 6px}

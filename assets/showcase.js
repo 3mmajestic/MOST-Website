@@ -5,6 +5,9 @@ const app = $('#app'), demo = document.body.classList.contains('demo')
 const viewport=document.createElement('div')
 app.appendChild(viewport)
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+const phoneQuery=matchMedia('(max-width: 760px), (pointer: coarse) and (max-height: 540px)')
+let mobile=phoneQuery.matches
+const deviceDefault=()=>mobile?'MOST-Android':'MOST-PC'
 const systemLight = matchMedia('(prefers-color-scheme: light)')
 let lang = navigator.language.startsWith('pl') ? 'pl' : 'en'
 try { const stored = localStorage.getItem('most-language'); if (['pl','en'].includes(stored)) lang = stored } catch {}
@@ -30,7 +33,7 @@ let step=0, elapsed=0, playing=!reduce.matches, visible=true, last=0, lastPaint=
 let motionPaused=false
 function reset(){
   page='send'; modal=''; selected=[]; peer=0; online=true
-  prefs=[true,true,true,true,!reduce.matches,true];theme='dark';name='MOST-PC'
+  prefs=[true,true,true,true,!reduce.matches,true];theme='dark';name=deviceDefault()
   localOK=remoteOK=mismatch=incoming=false;code='';deadline=percent=phaseStart=0;duration=5000
   log=[];past=[];notice=null
 }
@@ -59,26 +62,42 @@ function devices(quick=false){
     picture(i)+`<div><b>${label}</b><span>Windows · ${conn}</span><span>192.168.1.${ip}</span></div>`+icon('right'),
     'device '+(!demo && step===1 && i===0?'chosen':''))).join('')
 }
+function discovery(){return button('discover',t(online?'Wykrywanie włączone':'Wykrywanie wyłączone',online?'Discovery on':'Discovery off')+switchPic(online),'avail '+(online?'':'off'),`role="switch" aria-checked="${online}"`)}
+function phoneShell(){
+  const tabs=[['receive','Odbierz','Receive'],['send','Wyślij','Send'],['settings','Ustawienia','Settings']]
+  const active=page==='history'?'settings':page
+  const nav=tabs.map(([id,pl,en])=>button(id,icon(id)+t(pl,en),'phone-tab',active===id?'aria-current="page"':'')).join('')
+  const brand=button('welcome',svg('logo')+'<b>MOST<em>.</em></b>','phone-brand')
+  const history=button('history',icon('history')+t('Historia transferów','Transfer history')+icon('right'),'phone-history')
+  const content=page==='settings'?history+settings():page==='history'?historyView():home()
+  const tools=page==='settings'?solo('theme',isLight()?'moon':'sun',t('Zmień motyw','Change theme')):discovery()
+  return `<div class="shell phone" ${modal?'inert':''}>
+    <div class="phone-head">${brand}${tools}</div>
+    <div class="phone-body" data-page="${page}">${prefs[4]?waves:''}${content}</div>
+    <div class="phone-nav">${nav}</div>
+  </div>`
+}
 function home(){
   const sending=page==='send'
-  let status=button('discover',t(online?'Wykrywanie włączone':'Wykrywanie wyłączone',online?'Discovery on':'Discovery off')+switchPic(online),'avail '+(online?'':'off'),`role="switch" aria-checked="${online}"`)
+  let status=mobile?'':discovery()
   let heading=sending?title(t('Wyślij pliki','Send files'),t('Wybierz plik i urządzenie w tej samej sieci.','Choose a file and a device on your network.'),status)
     :title(t('Odbierz pliki','Receive files'),t('Sprawdź, kto chce Ci wysłać plik.','Check who wants to send you a file.'),status)
   let body
-  if(!sending)body=picture(1)+`<h3>${online?t('Czekam na plik','Waiting for a file'):t('Wykrywanie wyłączone','Discovery off')}</h3><p>${esc(name)} · 192.168.1.10</p>`+
+  if(!sending)body=(mobile?'<svg class="phone-art" viewBox="0 0 42 60" fill="none" stroke="currentColor" stroke-width="3"><rect x="5" y="2" width="32" height="56" rx="7"/><path d="M16 7h10M16 52h10"/></svg>':picture(1))+`<h3>${online?t('Czekam na plik','Waiting for a file'):t('Wykrywanie wyłączone','Discovery off')}</h3><p>${esc(name)} · 192.168.1.10</p>`+
     (online?primary('incoming',t('Symuluj odbiór','Simulate incoming file'),'receive'):primary('discover',t('Włącz wykrywanie','Enable discovery'),'wifi'))
-  else if(!selected.length)body=svg('folderPic','folderPic')+`<h3>${t('Przeciągnij pliki tutaj','Drop files here')}</h3><p>${t('Kolejka plików · symulacja','File queue · simulation')}</p>`+primary('pick',t('Wybierz pliki','Choose files'),'plus')
+  else if(!selected.length)body=svg('folderPic','folderPic')+`<h3>${mobile?t('Pliki z telefonu','Files from your phone'):t('Przeciągnij pliki tutaj','Drop files here')}</h3><p>${t('Kolejka plików · symulacja','File queue · simulation')}</p>`+primary('pick',t('Wybierz pliki','Choose files'),'plus')
   else body=`<div class="picked">${icon('file')}<b>${fileNames()}</b></div><p>${number(size())} MiB · ${t('Wybierz urządzenie poniżej','Choose a device below')}</p>
     ${selected.length>1?'<p>'+t('W aplikacji pliki są wysyłane po kolei.','The app sends queued files one at a time.')+'</p>':''}
     <div class="row">${ghost('pick',t('Zmień wybór','Edit selection'))}${ghost('remove',t('Usuń','Remove'))}</div>`
-  return heading+`<div class="drop">${prefs[4]?waves:''}<div class="center">${body}</div></div>
+  return heading+`<div class="drop">${prefs[4]&&!mobile?waves:''}<div class="center">${body}</div></div>
   <div class="near"><h3>${t('Urządzenia w pobliżu','Nearby devices')}</h3>${button('refresh',icon('reload')+t('Odśwież','Refresh'))}</div>
   ${notice?'<p class="note" role="status">'+t(...notice)+'</p>':''}
   <div class="devices">${online?devices():primary('discover',t('Włącz wykrywanie','Enable discovery'),'wifi')}</div>`
 }
 function settings(){
   const options=[['Wykrywanie przy starcie','Discovery on startup'],['Po zamknięciu pozostaw w zasobniku','Minimize to tray on close'],['Powiadomienia Windows','Windows notifications'],['Dźwięki powiadomień','Notification sounds'],['Animowane fale','Animated waves'],['Historia transferów','Transfer history']]
-  let rows=options.map(([p,e],i)=>`<div class="setting">${t(p,e)}${button('opt'+i,switchPic(prefs[i]),'',`role="switch" aria-label="${t(p,e)}" aria-checked="${prefs[i]}"`)}</div>`).join('')
+  if(mobile)options[2]=['Powiadomienia o transferze','Transfer notifications']
+  let rows=options.map(([p,e],i)=>mobile&&i===1?'':`<div class="setting">${t(p,e)}${button('opt'+i,switchPic(prefs[i]),'',`role="switch" aria-label="${t(p,e)}" aria-checked="${prefs[i]}"`)}</div>`).join('')
   return title(t('Ustawienia','Settings'),t('Zmiany dotyczą wyłącznie symulacji w tej karcie.','These settings only affect the simulation in this tab.'))+
   `<div class="rows"><label class="setting">${t('Nazwa urządzenia','Device name')}<input id="name" maxlength="24" value="${esc(name)}"></label>${rows}
   <div class="setting">${t('Folder pobierania','Download folder')}${button('destination',t('Pytaj przy odbiorze','Ask on receipt'))}</div>
@@ -132,11 +151,11 @@ function dialog(){
       (done?p(t('Pliki pozostały na Twoim urządzeniu.','No files left your device.')):'')+
       row(done?primary('dismiss',t('Gotowe','Done')):dismiss)
   }else if(modal==='welcome'){
-    body=svg('logo','large')+h(t('Witaj w MOST.','Welcome to MOST.'))+p(t('Różne urządzenia. Jedno połączenie.','Different devices. One connection.'))+p(t('Aplikacja Windows podczas wykrywania udostępnia nazwę urządzenia i adres IP w sieci lokalnej. Tutaj urządzenia są wirtualne.','Windows discovery shares your device name and IP on the local network. Here the devices are virtual.'))+
+    body=svg('logo','large')+h(t('Witaj w MOST.','Welcome to MOST.'))+p(t('Różne urządzenia. Jedno połączenie.','Different devices. One connection.'))+p(t('Aplikacja MOST podczas wykrywania udostępnia nazwę urządzenia i adres IP w sieci lokalnej. Tutaj urządzenia są wirtualne.','MOST discovery shares your device name and IP on the local network. Here the devices are virtual.'))+
       row(ghost('skip',t('Bez wykrywania','Skip discovery'))+primary('start',t('Włącz i rozpocznij','Enable and start')))
   }else if(modal==='trusted'||modal==='destination'){
     body=icon('info')+h(modal==='trusted'?t('Zaufane urządzenia','Trusted devices'):t('Folder pobierania','Download folder'))+
-      p(modal==='trusted'?t('To planowana funkcja. W demie każda sesja wymaga porównania kodu.','This feature is planned. Each demo session requires code verification.'):t('Wybór folderu odbywa się w aplikacji Windows. Demo niczego nie zapisuje na dysku.','Choose a folder in the Windows app. This demo does not save files to disk.'))+row(primary('dismiss','OK'))
+      p(modal==='trusted'?t('To planowana funkcja. W demie każda sesja wymaga porównania kodu.','This feature is planned. Each demo session requires code verification.'):t('Wybór folderu odbywa się w aplikacji MOST. Demo niczego nie zapisuje na dysku.','Choose a folder in the MOST app. This demo does not save files to disk.'))+row(primary('dismiss','OK'))
   }
   return `<div class="shade ${demo?'demo-dialog':''}"><div role="dialog" aria-modal="true" aria-label="${label}" tabindex="-1" class="dialog">${button('dismiss',icon('close'),'exit',`aria-label="${t('Zamknij','Close')}"`)}${body}</div></div>`
 }
@@ -148,10 +167,14 @@ function render(animate=true,focusId=''){
   app.classList.toggle('light',isLight())
   app.classList.toggle('paused',!demo&&!playing)
   app.classList.toggle('animate',animate)
-  viewport.innerHTML=`<div class="shell" ${modal?'inert':''}>${sidebar()}<div class="desk">
+  app.classList.toggle('phone-mode',mobile)
+  const previous=mobile&&app.querySelector('.phone-body')
+  const offset=previous&&previous.dataset.page===page?previous.scrollTop:0
+  viewport.innerHTML=mobile?phoneShell()+(modal?dialog():''):`<div class="shell" ${modal?'inert':''}>${sidebar()}<div class="desk">
     ${tool()}${page==='settings'?settings():page==='history'?historyView():home()}
     <div class="foot"><span>${icon('shield')}${t('Transfer lokalny · bez chmury','Local transfer · no cloud')}</span><span>GUI 2.0 · ${t('Symulacja','Simulation')}</span></div>
     </div></div>${modal?dialog():''}`
+  if(mobile)app.querySelector('.phone-body').scrollTop=offset
   if(demo){
     const focus=focusId&&app.querySelector(`[data-action="${focusId}"]:not(:disabled)`)
     if(focus&&!focus.closest('[inert]'))focus.focus({preventScroll:true})
@@ -178,7 +201,7 @@ function action(id){
   const before=modal
   if(!modal)focusReturn=id
   notice=null
-  if(['send','receive','settings','history'].includes(id))page=id
+  if(['send','receive','settings','history'].includes(id)){page=id;incoming=false}
   else if(['welcome','trusted','destination'].includes(id))modal=id
   else if(id==='dismiss')close()
   else if(id==='bolt')modal='quick'
@@ -314,6 +337,15 @@ $('#motion-toggle').onclick=()=>{motionPaused=!motionPaused;updateMotion()}
 const meter=$('.scroll-meter')
 function scrollMeter(){meter.style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}
 window.addEventListener('scroll',scrollMeter,{passive:true})
+function setPhoneView(enabled){
+  if(demo&&$('#preview-phone'))$('#preview-phone').setAttribute('aria-pressed',String(enabled))
+  const useDefault=name===deviceDefault()
+  mobile=enabled
+  if(useDefault)name=deviceDefault()
+  render(false)
+}
+phoneQuery.addEventListener('change',()=>setPhoneView(phoneQuery.matches))
+if(demo&&$('#preview-phone'))$('#preview-phone').onclick=()=>setPhoneView(!mobile)
 window.addEventListener('resize',()=>{scrollMeter();if(!demo)pointer()})
 if(demo){
   app.addEventListener('click',event=>{
@@ -322,8 +354,8 @@ if(demo){
   })
   app.addEventListener('input',event=>{
     if(event.target.id==='name'){
-      name=event.target.value.trim().slice(0,24)||'MOST-PC'
-      $('.person b').textContent=name
+      name=event.target.value.trim().slice(0,24)||deviceDefault()
+      if(!mobile) $('.person b').textContent=name
     }
   })
   app.addEventListener('change',event=>{
