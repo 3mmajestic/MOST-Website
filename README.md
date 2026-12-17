@@ -32,7 +32,7 @@ MOST is an application in development for direct, encrypted file sharing over a 
 
 ## Development status
 
-Windows 0.1.3-dev and Android 0.3.3-dev passed 168 automated tests in total. Earlier builds transferred files both ways on physical devices. The latest builds still need a cross-device check.
+Windows 0.1.4-dev and Android 0.3.4-dev passed 170 automated tests in total. Earlier builds transferred files both ways on physical devices. The latest builds still need a cross-device check.
 
 Both apps stream data in chunks. Update both devices to transfer files over 16 MiB. If the connection drops, restart the interrupted file.
 

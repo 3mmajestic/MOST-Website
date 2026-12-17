@@ -32,7 +32,7 @@ MOST to rozwijana aplikacja do bezpośredniego, szyfrowanego przesyłania plikó
 
 ## Status rozwoju
 
-Windows 0.1.3-dev i Android 0.3.3-dev przeszły łącznie 168 testów automatycznych. Wcześniejsze wersje przesłały pliki w obie strony na fizycznych urządzeniach. Najnowsze kompilacje wymagają jeszcze takiej próby.
+Windows 0.1.4-dev i Android 0.3.4-dev przeszły łącznie 170 testów automatycznych. Wcześniejsze wersje przesłały pliki w obie strony na fizycznych urządzeniach. Najnowsze kompilacje wymagają jeszcze takiej próby.
 
 Obie aplikacje przesyłają dane fragmentami. Aby przesłać plik większy niż 16 MiB, zaktualizuj oba urządzenia. Po zerwaniu połączenia zacznij przesyłać przerwany plik od początku.
 

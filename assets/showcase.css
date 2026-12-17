@@ -422,7 +422,7 @@ body:has(.demo-dialog){overflow:hidden}
 #app .phone .near{margin:12px 0 6px;gap:4px;font-size:.92em}
 .phone .near button{min-height:44px}
 #app .phone .devices{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:0}
-#app .phone .device{padding:10px 12px;gap:14px;border-radius:15px}
+#app .phone .device{padding:10px 12px;gap:14px;border-radius:15px;min-height:80px}
 #app .phone .hardware{width:60px;height:46px}
 #app .phone .device b{max-width:none}
 .phone-nav{background:var(--side);border-top:1px solid var(--line);padding:6px 2px}
