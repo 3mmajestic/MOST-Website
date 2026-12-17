@@ -397,3 +397,7 @@ body:has(.demo-dialog){overflow:hidden}
 
 /* Keep the platform intro beside the two platform cards. */
 .home #platforms{display:grid}
+
+.platform-ios .platform-card-state{color:var(--ink);border-color:#ffab7b55;background:#ffab7b0c}
+@media(min-width:960px){.platform-picker{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:591px) and (max-width:959px){.platform-ios{grid-column:1/-1}}
