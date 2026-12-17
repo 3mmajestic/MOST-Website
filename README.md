@@ -32,9 +32,9 @@ MOST is an application in development for direct, encrypted file sharing over a 
 
 ## Development status
 
-Windows 0.1.4-dev and Android 0.3.4-dev passed 170 automated tests in total. Earlier builds transferred files both ways on physical devices. The latest builds still need a cross-device check.
+Windows 0.1.13-dev and Android 0.3.17-dev passed 225 automated tests in total, including stability tests of long, repeated and interrupted transfers. Transfers between a phone and a computer over Wi-Fi reached about 50–65 MiB/s in our tests. Both apps install signed test builds from this repository's releases.
 
-Both apps stream data in chunks. Update both devices to transfer files over 16 MiB. If the connection drops, restart the interrupted file.
+Both apps stream data in 64 KiB binary blocks. If the connection drops, nothing partial is kept: send the file again. Resuming interrupted transfers is planned.
 
 MOST is an independent, non-commercial hobby project with no fixed release date. Security and privacy are priorities, but the app has not undergone an independent security audit.
 
