@@ -31,6 +31,8 @@ let page, modal, selected, peer, online, prefs, theme, name, localOK, remoteOK, 
 let deadline, phaseStart, duration, percent, incoming, log, past, notice, focusReturn
 let step=0, elapsed=0, playing=!reduce.matches, visible=true, last=0, lastPaint=0
 let motionPaused=false
+// Demo only: a dropped connection and resuming where it stopped.
+let resumeFrom=0, dropped=0
 function reset(){
   page='send'; modal=''; selected=[]; peer=0; online=true
   prefs=[true,true,true,true,!reduce.matches,true];theme='dark';name=deviceDefault()
@@ -149,7 +151,14 @@ function dialog(){
     body=svg(done?'i-tick':'i-file','large')+h(done?t('Symulacja zakończona','Simulation complete'):t('Symulacja transferu','Simulated transfer'))+p(fileNames()+' · '+peers[peer][0])+
       `<div class="bar"><div style="width:${percent}%"></div></div><div class="reading">${percent}%</div><p id="rate">${stats()}</p>`+
       (done?p(t('Pliki pozostały na Twoim urządzeniu.','No files left your device.')):'')+
-      row(done?primary('dismiss',t('Gotowe','Done')):dismiss)
+      (done&&resumeFrom?p(t('Wznowiono od '+resumeFrom+'%. SHA-256 sprawdziło cały plik.','Resumed at '+resumeFrom+'%. SHA-256 checked the whole file.')):'')+
+      row(done?primary('dismiss',t('Gotowe','Done')):dismiss+(demo&&!resumeFrom?ghost('drop',t('Symuluj zerwanie','Simulate a drop')):''))
+  }else if(modal==='dropped'){
+    body=svg('i-file','large')+h(t('Połączenie przerwane','Connection dropped'))+p(fileNames()+' · '+peers[peer][0])+
+      `<div class="bar"><div style="width:${dropped}%"></div></div><div class="reading">${dropped}%</div>`+
+      p(t('Odbiorca zachował odebraną część na 24 godziny. Wyślij ten sam plik ponownie, a transfer ruszy od miejsca przerwania.',
+        'The recipient kept the received part for 24 hours. Send the same file again and the transfer continues where it stopped.'))+
+      row(ghost('dismiss',t('Zamknij','Close'))+primary('resume',t('Wyślij ponownie','Send again'),'send'))
   }else if(modal==='welcome'){
     body=svg('logo','large')+h(t('Witaj w MOST.','Welcome to MOST.'))+p(t('Różne urządzenia. Jedno połączenie.','Different devices. One connection.'))+p(t('Aplikacja MOST podczas wykrywania udostępnia nazwę urządzenia i adres IP w sieci lokalnej. Tutaj urządzenia są wirtualne.','MOST discovery shares your device name and IP on the local network. Here the devices are virtual.'))+
       row(ghost('skip',t('Bez wykrywania','Skip discovery'))+primary('start',t('Włącz i rozpocznij','Enable and start')))
@@ -161,7 +170,8 @@ function dialog(){
 }
 function stats(){
   const sum=size()
-  return number(sum*percent/100)+' / '+number(sum)+' MiB · '+number(sum*1000/duration)+' MiB/s · '+Math.ceil(duration*(100-percent)/100000)+' s'
+  return number(sum*percent/100)+' / '+number(sum)+' MiB · '+number(sum*1000/duration)+' MiB/s · '+Math.ceil(duration*(100-percent)/100000)+' s'+
+    (resumeFrom?' · '+t('wznowiono od '+resumeFrom+'%','resumed at '+resumeFrom+'%'):'')
 }
 function render(animate=true,focusId=''){
   app.classList.toggle('light',isLight())
@@ -193,6 +203,8 @@ function close(){
   if(['verify','offer','transfer'].includes(modal)){
     notice=modal==='transfer'?['Anulowano transfer.','Transfer cancelled.']:['Odrzucono prośbę.','Request declined.'];add(...notice)
   }
+  if(modal==='dropped'){notice=['Odebrana część czeka 24 godziny.','The received part is kept for 24 hours.'];add(...notice)}
+  resumeFrom=dropped=0
   if(modal==='done'||incoming)selected=[]
   incoming=false;modal=''
 }
@@ -231,8 +243,15 @@ function action(id){
     add(id==='local'?'Akceptacja lokalna':'Akceptacja zdalna',id==='local'?'Local approval':'Peer approval')
     if(localOK&&remoteOK)modal='offer'
   }else if(id==='accept'&&modal==='offer'){
-    modal='transfer';phaseStart=performance.now();duration=Math.min(9000,3200+size()*95);percent=0
+    modal='transfer';phaseStart=performance.now();duration=Math.min(9000,3200+size()*95);percent=0;resumeFrom=0
     add('Rozpoczęto symulację transferu.','Transfer simulation started.')
+  }else if(id==='drop'&&modal==='transfer'){
+    dropped=Math.max(1,percent);modal='dropped'
+    add('Połączenie przerwane przy '+dropped+'%. Zachowano odebraną część.','Connection dropped at '+dropped+'%. The received part was kept.')
+  }else if(id==='resume'&&modal==='dropped'){
+    resumeFrom=dropped;modal='transfer';percent=dropped
+    phaseStart=performance.now()-duration*dropped/100
+    add('Wznowiono od '+dropped+'%.','Resumed at '+dropped+'%.')
   }else if(id.startsWith('opt')){
     const i=+id.at(-1);prefs[i]=!prefs[i]
   }else if(id==='clear')past=[]
