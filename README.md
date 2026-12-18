@@ -32,7 +32,7 @@ MOST is an application in development for direct, encrypted file sharing over a 
 
 ## Development status
 
-Windows 0.1.14-dev and Android 0.3.18-dev passed 257 automated tests in total, including stability tests of long, repeated and interrupted transfers. Transfers between a phone and a computer over Wi-Fi reached about 50–65 MiB/s in our tests. Both apps install signed test builds from this repository's releases.
+Windows 0.1.15-dev and Android 0.3.19-dev passed 273 automated tests in total, including stability tests of long, repeated and interrupted transfers. Transfers between a phone and a computer over Wi-Fi reached about 50–65 MiB/s in our tests. Both apps install signed test builds from this repository's releases.
 
 Both apps stream data in 64 KiB binary blocks. If the connection drops, the received part is kept for up to 24 hours: send the same file again and it continues where it stopped. SHA-256 still checks the whole file.
 
