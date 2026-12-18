@@ -38,7 +38,7 @@ Obie aplikacje przesyłają dane binarnymi blokami po 64 KiB. Po zerwaniu połą
 
 MOST jest niezależnym projektem hobbystycznym, bez nastawienia na zysk i bez ustalonej daty premiery. Bezpieczeństwo i prywatność są priorytetami, jednak aplikacja nie przeszła niezależnego audytu bezpieczeństwa.
 
-Aktualne informacje: [roadmapa](https://3mmajestic.github.io/MOST-Website/roadmap/).
+Wersje rozwojowe pobierzesz ze [strony Pobierz](https://3mmajestic.github.io/MOST-Website/download/); każda zaczyna od ostrzeżenia o ryzyku. Aktualne informacje: [roadmapa](https://3mmajestic.github.io/MOST-Website/roadmap/).
 
 ## Strona i demo
 
