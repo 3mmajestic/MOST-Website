@@ -32,7 +32,7 @@ MOST to rozwijana aplikacja do bezpośredniego, szyfrowanego przesyłania plikó
 
 ## Status rozwoju
 
-Windows 0.1.26-dev i Android 0.3.28-dev przeszły łącznie 319 testów automatycznych, w tym testy stabilności długich, wielokrotnych i przerwanych transferów. W naszych testach transfer przez Wi-Fi między telefonem a komputerem osiągnął około 50–65 MiB/s. Obie aplikacje instalują podpisane wersje testowe z wydań tego repozytorium.
+Windows 0.1.27-dev i Android 0.3.29-dev przeszły łącznie 341 testów automatycznych, w tym testy stabilności długich, wielokrotnych i przerwanych transferów. W naszych testach transfer przez Wi-Fi między telefonem a komputerem osiągnął około 50–65 MiB/s. Obie aplikacje instalują podpisane wersje testowe z wydań tego repozytorium.
 
 Obie aplikacje przesyłają dane binarnymi blokami po 64 KiB. Po zerwaniu połączenia odebrana część jest trzymana do 24 godzin: wyślij ten sam plik ponownie, a transfer ruszy od miejsca przerwania. SHA-256 nadal sprawdza cały plik.
 
