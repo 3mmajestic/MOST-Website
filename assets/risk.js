@@ -24,13 +24,13 @@ const veil=document.createElement('div');veil.className='risk-veil';
 veil.innerHTML=`<div class="risk-box" role="dialog" aria-modal="true" aria-labelledby="risk-title"><div class="risk-in">
 <div class="risk-head"><div class="risk-icon" aria-hidden="true">!</div><div><h2 id="risk-title" ${T('Development build','Wersja rozwojowa')}></h2><small ${T('For testing only','Tylko do testów')}></small></div></div>
 <ul>
-<li ${T('MOST is at an early stage of development and may contain bugs: a transfer can stop, and a file can be damaged or not saved at all.','MOST jest we wczesnej fazie rozwoju i może zawierać błędy: transfer może się przerwać, a plik może zostać uszkodzony albo nie zostać zapisany.')}></li>
+<li ${T('Flit is at an early stage of development and may contain bugs: a transfer can stop, and a file can be damaged or not saved at all.','Flit jest we wczesnej fazie rozwoju i może zawierać błędy: transfer może się przerwać, a plik może zostać uszkodzony albo nie zostać zapisany.')}></li>
 <li ${T('The app has not had an independent security audit. Do not send confidential data or the only copy of an important file.','Aplikacja nie przeszła niezależnego audytu bezpieczeństwa. Nie przesyłaj poufnych danych ani jedynych kopii ważnych plików.')}></li>
 <li ${T('Builds are not code-signed yet, so Windows SmartScreen or Android may warn you before installing.','Wersje nie są jeszcze podpisane certyfikatem wydawcy, więc Windows SmartScreen lub Android mogą ostrzec przed instalacją.')}></li>
 <li ${T('Back up important data before you start testing.','Zanim zaczniesz testować, zrób kopię zapasową ważnych danych.')}></li>
 </ul>
-<div class="risk-legal" ${T('MOST is provided “as is”, without any warranty. To the extent permitted by law, the author is not liable for any damage, data loss or other consequences of downloading, installing or using the app.','MOST jest udostępniany „tak jak jest”, bez jakichkolwiek gwarancji. W zakresie dozwolonym przez prawo autor nie ponosi odpowiedzialności za szkody, utratę danych ani inne skutki pobrania, instalacji lub korzystania z aplikacji.')}></div>
-<label class="risk-check"><input type="checkbox" id="risk-ok"><span ${T('I understand the risk and use MOST at my own responsibility.','Rozumiem ryzyko i korzystam z MOST na własną odpowiedzialność.')}></span></label>
+<div class="risk-legal" ${T('Flit is provided “as is”, without any warranty. To the extent permitted by law, the author is not liable for any damage, data loss or other consequences of downloading, installing or using the app.','Flit jest udostępniany „tak jak jest”, bez jakichkolwiek gwarancji. W zakresie dozwolonym przez prawo autor nie ponosi odpowiedzialności za szkody, utratę danych ani inne skutki pobrania, instalacji lub korzystania z aplikacji.')}></div>
+<label class="risk-check"><input type="checkbox" id="risk-ok"><span ${T('I understand the risk and use Flit at my own responsibility.','Rozumiem ryzyko i korzystam z Flit na własną odpowiedzialność.')}></span></label>
 <div class="risk-actions"><button type="button" class="risk-no" ${T('Cancel','Anuluj')}></button><button type="button" class="risk-go" disabled ${T('I accept the risk and download','Akceptuję ryzyko i pobieram')}></button></div>
 </div></div>`;
 document.body.append(veil);

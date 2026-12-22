@@ -7,7 +7,8 @@ app.appendChild(viewport)
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 const phoneQuery=matchMedia('(max-width: 760px), (pointer: coarse) and (max-height: 540px)')
 let mobile=phoneQuery.matches
-const deviceDefault=()=>mobile?'MOST-Android':'MOST-PC'
+const WORD='<svg role="img" aria-label="Flit" style="height:.8em;width:auto;display:block" viewBox="0 0 122.5 72.5"><path fill="currentColor" d="M6.9 72.5L6.9 17.6Q6.9 11.3 9 7.6Q11.2 3.9 15.1 2.2Q19 0.5 24.3 0.5L30.5 0.5L30.5 12L26.4 12Q23.2 12 21.8 13.3Q20.4 14.5 20.4 17.6L20.4 72.5ZM0 33.4L0 22.1L31.3 22.1L31.3 33.4ZM40.2 72.5L40.2 0.5L53.7 0.5L53.7 72.5ZM65.4 72.5L65.4 22.1L78.9 22.1L78.9 72.5ZM113.3 72.5Q108 72.5 104.1 70.8Q100.1 69.2 97.9 65.3Q95.7 61.5 95.7 54.8L95.7 33.4L87.1 33.4L87.1 22.1L95.7 22.1L97.2 8.4L109.2 8.4L109.2 22.1L122.5 22.1L122.5 33.4L109.2 33.4L109.2 55Q109.2 58.4 110.7 59.7Q112.2 61 115.8 61L122.4 61L122.4 72.5Z"/><circle cx="72.2" cy="7.8" r="7.8" fill="#ff793d"/></svg>'
+const deviceDefault=()=>mobile?'Flit-Android':'Flit-PC'
 const systemLight = matchMedia('(prefers-color-scheme: light)')
 let lang = navigator.language.startsWith('pl') ? 'pl' : 'en'
 try { const stored = localStorage.getItem('most-language'); if (['pl','en'].includes(stored)) lang = stored } catch {}
@@ -53,7 +54,7 @@ function switchPic(on){return `<span aria-hidden="true" class="switch ${on?'on':
 function sidebar(){
   const tabs=[['send','Wyślij','Send'],['receive','Odbierz','Receive'],['history','Historia','History'],['bolt','Szybki zrzut','Quick drop'],['settings','Ustawienia','Settings']]
   return `<aside>
-    ${button('welcome',svg('logo')+'<b>MOST<em>.</em></b>','winbrand',`aria-label="${t('Powitanie','Welcome')}"`)}
+    ${button('welcome',svg('logo')+'<b>'+WORD+'</b>','winbrand',`aria-label="${t('Powitanie','Welcome')}"`)}
     ${tabs.map(([id,p,e])=>button(id,icon(id)+t(p,e),'tab '+(page===id?'active ':'')+(id==='bolt'?'push quick-tab':''),page===id?'aria-current="page"':'')).join('')}
     <div class="mine"><small>${t('TO URZĄDZENIE','THIS DEVICE')}</small><div class="person">${icon('pc')}<div><b>${esc(name)}</b><span>192.168.1.10</span></div></div></div>
   </aside>`
@@ -69,7 +70,7 @@ function phoneShell(){
   const tabs=[['receive','Odbierz','Receive'],['send','Wyślij','Send'],['settings','Ustawienia','Settings']]
   const active=page==='history'?'settings':page
   const nav=tabs.map(([id,pl,en])=>button(id,icon(id)+t(pl,en),'phone-tab',active===id?'aria-current="page"':'')).join('')
-  const brand=button('welcome',svg('logo')+'<b>MOST<em>.</em></b>','phone-brand')
+  const brand=button('welcome',svg('logo')+'<b>'+WORD+'</b>','phone-brand')
   const history=button('history',icon('history')+t('Historia transferów','Transfer history')+icon('right'),'phone-history')
   const content=page==='settings'?history+settings():page==='history'?historyView():home()
   const tools=page==='settings'?solo('theme',isLight()?'moon':'sun',t('Zmień motyw','Change theme')):discovery()
@@ -160,11 +161,11 @@ function dialog(){
         'The recipient kept the received part for 24 hours. Send the same file again and the transfer continues where it stopped.'))+
       row(ghost('dismiss',t('Zamknij','Close'))+primary('resume',t('Wyślij ponownie','Send again'),'send'))
   }else if(modal==='welcome'){
-    body=svg('logo','large')+h(t('Witaj w MOST.','Welcome to MOST.'))+p(t('Różne urządzenia. Jedno połączenie.','Different devices. One connection.'))+p(t('Aplikacja MOST podczas wykrywania udostępnia nazwę urządzenia i adres IP w sieci lokalnej. Tutaj urządzenia są wirtualne.','MOST discovery shares your device name and IP on the local network. Here the devices are virtual.'))+
+    body=svg('logo','large')+h(t('Witaj we Flit.','Welcome to Flit.'))+p(t('Różne urządzenia. Jedno połączenie.','Different devices. One connection.'))+p(t('Aplikacja Flit podczas wykrywania udostępnia nazwę urządzenia i adres IP w sieci lokalnej. Tutaj urządzenia są wirtualne.','Flit discovery shares your device name and IP on the local network. Here the devices are virtual.'))+
       row(ghost('skip',t('Bez wykrywania','Skip discovery'))+primary('start',t('Włącz i rozpocznij','Enable and start')))
   }else if(modal==='trusted'||modal==='destination'){
     body=icon('info')+h(modal==='trusted'?t('Zaufane urządzenia','Trusted devices'):t('Folder pobierania','Download folder'))+
-      p(modal==='trusted'?t('To planowana funkcja. W demie każda sesja wymaga porównania kodu.','This feature is planned. Each demo session requires code verification.'):t('Wybór folderu odbywa się w aplikacji MOST. Demo niczego nie zapisuje na dysku.','Choose a folder in the MOST app. This demo does not save files to disk.'))+row(primary('dismiss','OK'))
+      p(modal==='trusted'?t('To planowana funkcja. W demie każda sesja wymaga porównania kodu.','This feature is planned. Each demo session requires code verification.'):t('Wybór folderu odbywa się w aplikacji Flit. Demo niczego nie zapisuje na dysku.','Choose a folder in the Flit app. This demo does not save files to disk.'))+row(primary('dismiss','OK'))
   }
   return `<div class="shade ${demo?'demo-dialog':''}"><div role="dialog" aria-modal="true" aria-label="${label}" tabindex="-1" class="dialog">${button('dismiss',icon('close'),'exit',`aria-label="${t('Zamknij','Close')}"`)}${body}</div></div>`
 }
@@ -345,7 +346,7 @@ function language(value){
   lang=value
   document.documentElement.lang=lang
   document.querySelectorAll('[data-pl][data-en]').forEach(n=>{n.textContent=n.dataset[lang]})
-  document.title=demo?t('MOST - Interaktywne demo GUI 2.0','MOST - Interactive GUI 2.0 demo'):t('MOST - Pliki. Bez granic.','MOST - Files. Without borders.')
+  document.title=demo?t('Flit - Interaktywne demo GUI 2.0','Flit - Interactive GUI 2.0 demo'):t('Flit - Pliki. Bez granic.','Flit - Files. Without borders.')
   $('#lang').textContent=t('EN','PL')
   try{localStorage.setItem('most-language',lang)}catch{}
   updateMotion();render(false);renderLog()

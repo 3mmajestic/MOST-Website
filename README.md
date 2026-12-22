@@ -1,8 +1,8 @@
 <h1 align="center">
-  <img src="assets/most-logo.svg" width="76" height="76" alt="MOST logo">
+  <img src="assets/flit-logo.svg" width="76" height="76" alt="Flit logo">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/most-wordmark-dark.svg">
-    <img src="assets/most-wordmark-light.svg" width="260" height="76" alt="MOST.">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/flit-wordmark-dark.svg">
+    <img src="assets/flit-wordmark-light.svg" height="60" alt="Flit">
   </picture>
 </h1>
 
@@ -18,7 +18,7 @@
 
 </div>
 
-MOST is an application in development for direct, encrypted file sharing over a local network. The goal is a free, open-source, cross-platform experience without cloud transfers, ads or mandatory accounts.
+Flit is an application in development for direct, encrypted file sharing over a local network. The goal is a free, open-source, cross-platform experience without cloud transfers, ads or mandatory accounts.
 
 ## Key features
 
@@ -36,13 +36,13 @@ Windows 0.1.27-dev and Android 0.3.29-dev passed 341 automated tests in total, i
 
 Both apps stream data in 64 KiB binary blocks. If the connection drops, the received part is kept for up to 24 hours: send the same file again and it continues where it stopped. SHA-256 still checks the whole file.
 
-MOST is an independent, non-commercial hobby project with no fixed release date. Security and privacy are priorities, but the app has not undergone an independent security audit.
+Flit is an independent, non-commercial hobby project with no fixed release date. Security and privacy are priorities, but the app has not undergone an independent security audit.
 
 Download the development builds from the [Download page](https://3mmajestic.github.io/MOST-Website/download/); each one starts with a risk warning. Latest information: [roadmap](https://3mmajestic.github.io/MOST-Website/roadmap/).
 
 ## Website and demo
 
-This repository contains the MOST website, not the application source code.
+This repository contains the Flit website, not the application source code.
 
 The [demo](https://3mmajestic.github.io/MOST-Website/demo/) showcases the GUI 2.0 concept and simulates connections and transfers - it does not transfer real files.
 
@@ -54,7 +54,7 @@ HTML, CSS and JavaScript. Published through GitHub Pages from the `main` branch.
 
 ## A note from the author
 
-I am building MOST out of a passion for technology and learning. If you like the project, consider leaving a star ⭐ - it is a simple way to support its development.
+I am building Flit out of a passion for technology and learning. If you like the project, consider leaving a star ⭐ - it is a simple way to support its development.
 
 ---
 
