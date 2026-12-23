@@ -30,7 +30,7 @@ Flit to rozwijana aplikacja, która przesyła pliki i tekst prosto między Windo
 | iPhone | Prototyp testowany tylko w symulatorze. Prace są wstrzymane. Brak wersji do pobrania. |
 | Kod źródłowy | Publiczny w [MOST-Project](https://github.com/3mmajestic/MOST-Project), MIT |
 
-Windows 0.1.30-dev i Android 0.3.32-dev mają GUI 3.0, nowy wygląd z kafli, i przeszły łącznie 412 testów automatycznych. W naszych testach telefon i komputer osiągały przez Wi-Fi około 50–65 MiB/s. Po zerwaniu połączenia odebrana część jest trzymana do 24 godzin: wyślij ten sam plik ponownie, a ruszy od miejsca przerwania.
+Windows 0.1.31-dev i Android 0.3.33-dev mają GUI 3.0, nowy wygląd z kafli, i przeszły łącznie 452 testy automatyczne. W naszych testach telefon i komputer osiągały przez Wi-Fi około 50–65 MiB/s. Po zerwaniu połączenia odebrana część jest trzymana do 24 godzin: wyślij ten sam plik ponownie, a ruszy od miejsca przerwania.
 
 Flit jest niezależnym projektem hobbystycznym, bez nastawienia na zysk i bez ustalonej daty premiery. Nie wysyłaj poufnych plików ani jedynej kopii czegoś ważnego.
 
@@ -44,8 +44,10 @@ To repozytorium zawiera stronę, nie kod aplikacji. HTML, CSS i JavaScript bez e
 | --- | --- |
 | `assets/site.css`, `assets/site.js` | Wygląd wszystkich stron, język, menu, wyszukiwarka na stronie FAQ |
 | `assets/flit.css`, `assets/flit.js` | Symulacja aplikacji: pokaz na stronie głównej i [demo](https://3mmajestic.github.io/MOST-Website/demo/). Nic prawdziwego nie jest czytane ani wysyłane |
-| `assets/download.js`, `assets/risk.js` | Najnowsze wersje z GitHuba i ostrzeżenie przed pobraniem |
+| `assets/download.js`, `assets/risk.js` | Najnowsze wersje z GitHuba, sprawdzanie pobranego pliku (czytany jest tylko w przeglądarce) i ostrzeżenie przed pobraniem |
+| `assets/qr-android.svg` | Kod QR, który otwiera pobieranie wersji na Androida w telefonie |
 | `assets/icons.svg` | Ikony, te same co w aplikacjach |
+| `404.html` | Strona dla nieistniejącego adresu, dlatego jej linki zaczynają się od `/MOST-Website/` |
 
 Teksty są w stronach w obu językach, w `data-en` i `data-pl`. Czcionki: Bricolage Grotesque i DM Sans, SIL Open Font License 1.1 (`assets/fonts`).
 

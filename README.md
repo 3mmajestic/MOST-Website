@@ -30,7 +30,7 @@ Flit is an app in development that sends files and text straight between Windows
 | iPhone | Prototype tested only in a simulator. Development is on hold. No download available. |
 | Source code | Public in [MOST-Project](https://github.com/3mmajestic/MOST-Project), MIT |
 
-Windows 0.1.30-dev and Android 0.3.32-dev have GUI 3.0, a new look made of tiles, and passed 412 automated tests in total. In our tests a phone and a computer reached about 50–65 MiB/s over Wi-Fi. If the connection drops, the received part is kept for up to 24 hours: send the same file again and it continues where it stopped.
+Windows 0.1.31-dev and Android 0.3.33-dev have GUI 3.0, a new look made of tiles, and passed 452 automated tests in total. In our tests a phone and a computer reached about 50–65 MiB/s over Wi-Fi. If the connection drops, the received part is kept for up to 24 hours: send the same file again and it continues where it stopped.
 
 Flit is an independent, non-commercial hobby project with no fixed release date. Do not send confidential files or the only copy of something important.
 
@@ -44,8 +44,10 @@ This repository holds the website, not the source code of the apps. HTML, CSS an
 | --- | --- |
 | `assets/site.css`, `assets/site.js` | The look of every page, the language, the menu, the search on the FAQ page |
 | `assets/flit.css`, `assets/flit.js` | A simulation of the app: the tour on the home page and the [demo](https://3mmajestic.github.io/MOST-Website/demo/). Nothing real is read or sent |
-| `assets/download.js`, `assets/risk.js` | The newest builds from GitHub and the warning before a download |
+| `assets/download.js`, `assets/risk.js` | The newest builds from GitHub, the check of a downloaded file (it is read only in the browser) and the warning before a download |
+| `assets/qr-android.svg` | The QR code that opens the Android download on a phone |
 | `assets/icons.svg` | Icons, the same as in the apps |
+| `404.html` | Shown for an address that does not exist, so its links start with `/MOST-Website/` |
 
 Texts are in the pages in both languages, in `data-en` and `data-pl`. Fonts: Bricolage Grotesque and DM Sans, SIL Open Font License 1.1 (`assets/fonts`).
 

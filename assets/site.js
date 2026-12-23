@@ -55,7 +55,7 @@ document.addEventListener('readystatechange',()=>{
   questions();
 },{once:true});
 
-// The search on the FAQ page. A question can be linked to: faq/#audit
+// The search on the FAQ page. A question can be linked to: faq/#large
 function questions(){
   const input=document.getElementById('faq-search');
   if(!input)return;
@@ -81,6 +81,10 @@ function questions(){
   document.addEventListener('flit-language',filter);
   document.getElementById('faq-open').addEventListener('click',()=>document.querySelectorAll('.questions details:not([hidden])').forEach(one=>{one.open=true}));
   document.getElementById('faq-close').addEventListener('click',()=>document.querySelectorAll('.questions details').forEach(one=>{one.open=false}));
+  // The address follows the opened question, so it can be sent to someone.
+  for(const one of document.querySelectorAll('.questions details'))one.querySelector('summary').addEventListener('click',()=>{
+    if(!one.open)try{history.replaceState(null,'','#'+one.id)}catch{}
+  });
   const linked=()=>{
     const one=location.hash.length>1&&document.getElementById(location.hash.slice(1));
     if(one&&one.matches('details')){one.open=true;one.scrollIntoView()}
