@@ -64,7 +64,7 @@ function draw(){
   if(os==='ios'||os==='other'){
     const phone=os==='ios';
     box.innerHTML=`<section class="tile main later ${tone}">${art}<h2 ${phone?T('Flit for iPhone','Flit na iPhone’a'):T('Flit for macOS and Linux','Flit na macOS i Linuksa')}></h2>
-      <p class="lead" ${phone?T('Work on the iPhone prototype is on hold. It has only been tested in a simulator. There is no download.','Prace nad prototypem na iPhone’a są wstrzymane. Testowaliśmy go tylko w symulatorze. Nie ma wersji do pobrania.'):T('Planned for later. No release date.','W dalszych planach. Bez daty wydania.')}></p>
+      <p class="lead" ${phone?T('We’ve resumed work on the iPhone prototype. It has only been tested in a simulator. There is no download or release date.','Wznowiliśmy prace nad prototypem na iPhone’a. Testowaliśmy go tylko w symulatorze. Nie ma wersji do pobrania ani daty wydania.'):T('Planned for later. No release date.','W dalszych planach. Bez daty wydania.')}></p>
       <div class="pills"><a class="pill ink" href="../${phone?'devlog/ios':'roadmap'}/" ${phone?T('About the prototype','O prototypie'):T('Roadmap','Plan rozwoju')}></a></div></section>
       <section class="tile article"><h2 ${T('Meanwhile','Tymczasem')}></h2><p ${T('Flit works between Windows computers and Android phones. You can try the interface in the browser.','Flit działa między komputerami z Windows i telefonami z Androidem. Wygląd i obsługę możesz wypróbować w przeglądarce.')}></p>
       <div class="pills"><a class="pill inner" href="../demo/" ${T('Open the demo','Otwórz demo')}></a></div></section>`;
