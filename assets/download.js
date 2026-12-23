@@ -139,8 +139,8 @@ async function verify(file){
     tell(old?'':'good',old?'info':'check',old?['It matches, but it is an older version','Zgadza się, ale to starsza wersja']:['It matches','Zgadza się'],
       [`This is Flit for ${os} ${what}, exactly as published on GitHub.${old?` The newest one is ${now.version}.`:''}`,`To Flit na ${os} ${what}, dokładnie taki jak na GitHubie.${old?` Najnowsza to ${now.version}.`:''}`],sum);
   }else if(missingSum||!sums.size)tell('','info',['Could not verify this file','Nie udało się potwierdzić zgodności pliku'],
-    ['Some checksums are unavailable. Before opening the file, compare the SHA-256 below with the .sha256 file for the same build on GitHub. If they differ, do not open it.',
-      'Brakuje sum kontrolnych. Przed otwarciem pliku porównaj poniższą sumę SHA-256 z plikiem .sha256 tej samej wersji i kompilacji na GitHubie. Jeśli sumy się różnią, nie otwieraj pobranego pliku.'],sum);
+    [(missingSum?'Some checksums are unavailable.':'GitHub did not respond. Try again shortly.')+' Before opening the file, compare the SHA-256 below with the .sha256 file for the same build on GitHub. If they differ, do not open it.',
+      (missingSum?'Brakuje sum kontrolnych.':'GitHub nie odpowiedział. Spróbuj za chwilę.')+' Przed otwarciem pliku porównaj poniższą sumę SHA-256 z plikiem .sha256 tej samej wersji i kompilacji na GitHubie. Jeśli sumy się różnią, nie otwieraj pobranego pliku.'],sum);
   else tell('bad','alert',['It does not match','Nie pasuje'],
     ['No version on GitHub has this checksum. Do not run this file, download it again from this page. Choose the whole ZIP or APK, not a file taken out of it. Old versions removed from GitHub are not recognised.',
       'Żadna wersja na GitHubie nie ma takiej sumy. Nie uruchamiaj tego pliku i pobierz go jeszcze raz z tej strony. Wybierz cały ZIP albo APK, a nie plik z jego środka. Starych wersji, usuniętych już z GitHuba, strona nie rozpozna.'],sum);
