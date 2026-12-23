@@ -44,8 +44,10 @@ This repository holds the website, not the source code of the apps. HTML, CSS an
 | --- | --- |
 | `assets/site.css`, `assets/site.js` | The look of every page, the language, the menu, the search on the FAQ page |
 | `assets/flit.css`, `assets/flit.js` | A simulation of the app: the tour on the home page and the [demo](https://3mmajestic.github.io/MOST-Website/demo/). Nothing real is read or sent |
-| `assets/download.js`, `assets/risk.js` | The newest builds from GitHub and the warning before a download |
+| `assets/download.js`, `assets/risk.js` | The newest builds from GitHub, the check of a downloaded file (it is read only in the browser) and the warning before a download |
+| `assets/qr-android.svg` | The QR code that opens the Android download on a phone |
 | `assets/icons.svg` | Icons, the same as in the apps |
+| `404.html` | Shown for an address that does not exist, so its links start with `/MOST-Website/` |
 
 Texts are in the pages in both languages, in `data-en` and `data-pl`. Fonts: Bricolage Grotesque and DM Sans, SIL Open Font License 1.1 (`assets/fonts`).
 

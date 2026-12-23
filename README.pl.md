@@ -44,8 +44,10 @@ To repozytorium zawiera stronę, nie kod aplikacji. HTML, CSS i JavaScript bez e
 | --- | --- |
 | `assets/site.css`, `assets/site.js` | Wygląd wszystkich stron, język, menu, wyszukiwarka na stronie FAQ |
 | `assets/flit.css`, `assets/flit.js` | Symulacja aplikacji: pokaz na stronie głównej i [demo](https://3mmajestic.github.io/MOST-Website/demo/). Nic prawdziwego nie jest czytane ani wysyłane |
-| `assets/download.js`, `assets/risk.js` | Najnowsze wersje z GitHuba i ostrzeżenie przed pobraniem |
+| `assets/download.js`, `assets/risk.js` | Najnowsze wersje z GitHuba, sprawdzanie pobranego pliku (czytany jest tylko w przeglądarce) i ostrzeżenie przed pobraniem |
+| `assets/qr-android.svg` | Kod QR, który otwiera pobieranie wersji na Androida w telefonie |
 | `assets/icons.svg` | Ikony, te same co w aplikacjach |
+| `404.html` | Strona dla nieistniejącego adresu, dlatego jej linki zaczynają się od `/MOST-Website/` |
 
 Teksty są w stronach w obu językach, w `data-en` i `data-pl`. Czcionki: Bricolage Grotesque i DM Sans, SIL Open Font License 1.1 (`assets/fonts`).
 

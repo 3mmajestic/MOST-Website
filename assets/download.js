@@ -1,4 +1,5 @@
-// The download page: finds the newest builds of this project on GitHub.
+// The download page: finds the newest builds of this project on GitHub and
+// checks a downloaded file against them.
 (()=>{
 'use strict';
 const api='https://api.github.com/repos/3mmajestic/MOST-Project/releases?per_page=40';
@@ -11,28 +12,37 @@ const say=(en,pl)=>Flit.polish?pl:en;
 const icon=(name,cls='ln')=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#${name}"/></svg>`;
 const size=bytes=>(bytes/1048576).toFixed(1).replace('.',Flit.polish?',':'.')+' MB';
 const day=iso=>{const at=new Date(iso);return isNaN(at)?'':at.toLocaleDateString(Flit.polish?'pl-PL':'en-GB',{day:'numeric',month:'long',year:'numeric'})};
-const builds={};
-let asked=null,shown='windows';
+const builds={},sums=new Map();
+const agent=navigator.userAgent,phone=/android|iphone|ipad|ipod/i.test(agent);
+let asked=null,over=false,shown='windows';
 
+// After a failure the next call asks again.
 function load(){
-  return asked||=fetch(api,{headers:{Accept:'application/vnd.github+json'}}).then(answer=>{
+  if(asked)return asked;
+  over=false;
+  return asked=fetch(api,{headers:{Accept:'application/vnd.github+json'}}).then(answer=>{
     if(!answer.ok)throw new Error(answer.status);
     return answer.json();
   }).then(list=>{
     for(const os of ['windows','android']){
       // Only well-formed releases of this repository, never raw API text in HTML.
       const form=new RegExp('^'+os+'-(\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}(?:-[a-z0-9]{1,12})?)-b(\\d{1,9})$');
-      const release=list.find(one=>!one.draft&&typeof one.tag_name==='string'&&form.test(one.tag_name));
-      if(!release)continue;
-      const [,version,build]=release.tag_name.match(form);
-      const base='https://github.com/3mmajestic/MOST-Project/releases/download/'+release.tag_name+'/';
-      const known=file=>file&&typeof file.name==='string'&&/^[A-Za-z0-9._-]+$/.test(file.name)&&file.browser_download_url===base+file.name;
-      const file=release.assets.find(one=>known(one)&&one.name.endsWith(os==='windows'?'.zip':'.apk'));
-      const sum=release.assets.find(one=>known(one)&&one.name.endsWith('.sha256'));
-      if(file)builds[os]={version,build,date:release.published_at,file:base+file.name,size:Number(file.size)||0,sum:sum&&base+sum.name,
-        page:'https://github.com/3mmajestic/MOST-Project/releases/tag/'+release.tag_name};
+      let newest=true;
+      for(const release of list){
+        if(release.draft||typeof release.tag_name!=='string'||!form.test(release.tag_name))continue;
+        const [,version,build]=release.tag_name.match(form);
+        const base='https://github.com/3mmajestic/MOST-Project/releases/download/'+release.tag_name+'/';
+        const known=file=>file&&typeof file.name==='string'&&/^[A-Za-z0-9._-]+$/.test(file.name)&&file.browser_download_url===base+file.name;
+        const file=release.assets.find(one=>known(one)&&one.name.endsWith(os==='windows'?'.zip':'.apk'));
+        const sum=release.assets.find(one=>known(one)&&one.name.endsWith('.sha256'));
+        if(newest&&file)builds[os]={version,build,date:release.published_at,file:base+file.name,size:Number(file.size)||0,sum:sum&&base+sum.name,
+          page:'https://github.com/3mmajestic/MOST-Project/releases/tag/'+release.tag_name};
+        // GitHub works this checksum out itself when a file is published.
+        if(file&&/^sha256:[0-9a-f]{64}$/.test(file.digest))sums.set(file.digest.slice(7),{os,version,build,newest});
+        newest=false;
+      }
     }
-  }).catch(()=>{});
+  }).catch(()=>{asked=null}).then(()=>{over=true});
 }
 
 const STEPS={
@@ -60,12 +70,12 @@ function draw(){
       <div class="pills"><a class="pill inner" href="../demo/" ${T('Open the demo','Otwórz demo')}></a></div></section>`;
     return Flit.apply(box);
   }
-  const build=builds[os],title=os==='windows'?'Windows':'Android';
+  const build=builds[os],title=os==='windows'?'Windows':'Android',scan=os==='android'&&!phone;
   const about=build?`${say('Version','Wersja')} ${build.version}, build ${build.build}<br>${day(build.date)}, ${size(build.size)}`
-    :asked&&asked.over?say('The newest build could not be loaded here. All builds are on GitHub.','Nie udało się tu wczytać najnowszej wersji. Wszystkie wersje są na GitHubie.')
+    :over?say('The newest build could not be loaded here. All builds are on GitHub.','Nie udało się tu wczytać najnowszej wersji. Wszystkie wersje są na GitHubie.')
     :say('Looking for the newest build…','Szukam najnowszej wersji…');
-  const waiting=!build&&!(asked&&asked.over);
-  box.innerHTML=`<section class="tile main ${tone}">${art}<h2>${title}</h2><p class="lead">${about}</p>
+  const waiting=!build&&!over;
+  box.innerHTML=`<section class="tile main ${tone}">${scan?`<div class="scan"><img src="../assets/qr-android.svg" width="210" height="210" alt=""><span ${T('Scan it with the phone','Zeskanuj telefonem')}></span></div>`:art}<h2>${title}</h2><p class="lead">${about}</p>
     ${build?`<a class="big dl-button" href="${build.file}" download>${icon('received')}<span ${os==='windows'?T('Download the ZIP','Pobierz ZIP'):T('Download the APK','Pobierz APK')}></span></a>`
       :`<a class="big${waiting?'':' dl-button'}" href="${all}"${waiting?' aria-disabled="true"':' target="_blank" rel="noopener"'}>${icon(waiting?'clock':'out')}<span ${waiting?T('One moment','Chwila'):T('Open the builds on GitHub','Otwórz wersje na GitHubie')}></span></a>`}
     <div class="links">${build&&build.sum?`<a href="${build.sum}" ${T('SHA-256 checksum','Suma SHA-256')}></a>`:''}${build?`<a href="${build.page}" target="_blank" rel="noopener" ${T('Release notes','Opis wersji')}></a>`:''}<a href="${all}" target="_blank" rel="noopener" ${T('All builds','Wszystkie wersje')}></a></div></section>
@@ -73,7 +83,9 @@ function draw(){
   Flit.apply(box);
 }
 
-function show(os){
+// A link to another place on this page, for example download/#from-most
+const place=()=>location.hash.length>1&&!chosen()?document.getElementById(location.hash.slice(1)):null;
+function show(os,first){
   shown=os;
   for(const tab of tabs){
     const on=tab.dataset.os===os;
@@ -81,12 +93,9 @@ function show(os){
     tab.tabIndex=on?0:-1;
   }
   box.setAttribute('aria-labelledby','tab-'+os);
-  try{history.replaceState(null,'','#'+os)}catch{}
+  if(!first||!place())try{history.replaceState(null,'','#'+os)}catch{}
   draw();
-  if(os==='windows'||os==='android'){
-    const asking=load();
-    asking.then(()=>{asking.over=true;if(shown===os)draw()});
-  }
+  if(os==='windows'||os==='android')load().then(()=>{if(shown===os)draw()});
 }
 tabs.forEach((tab,n)=>{
   tab.addEventListener('click',()=>show(tab.dataset.os));
@@ -99,8 +108,55 @@ tabs.forEach((tab,n)=>{
   });
 });
 document.addEventListener('flit-language',draw);
-const chosen=()=>{const os=location.hash.slice(1);return LOOK[os]?os:null};
+const chosen=()=>{const os=location.hash.slice(1);return Object.hasOwn(LOOK,os)?os:null};
 addEventListener('hashchange',()=>{const os=chosen();if(os&&os!==shown)show(os)});
-const agent=navigator.userAgent;
-show(chosen()||(/android/i.test(agent)?'android':/iphone|ipad|ipod/i.test(agent)?'ios':/mac os x|linux|cros/i.test(agent)&&!/windows/i.test(agent)?'other':'windows'));
+show(chosen()||(/android/i.test(agent)?'android':/iphone|ipad|ipod/i.test(agent)?'ios':/mac os x|linux|cros/i.test(agent)&&!/windows/i.test(agent)?'other':'windows'),true);
+
+// Checking a downloaded file. It is read here, in the browser, and sent nowhere.
+const check=document.getElementById('check'),here=document.getElementById('check-here'),input=document.getElementById('check-file'),answer=document.getElementById('check-answer');
+let turn=0;
+function tell(kind,glyph,title,text,sum){
+  answer.innerHTML=`<div class="verdict ${kind}">${icon(glyph)}<div><b ${T(...title)}></b>${text?`<span ${T(...text)}></span>`:''}${sum?`<code>${sum}</code>`:''}</div></div>`;
+  Flit.apply(answer);
+}
+async function verify(file){
+  const mine=++turn;
+  if(file.size>300*1048576)return tell('bad','alert',['This is not a Flit build','To nie jest paczka Flit'],['The file is far too large. Choose the ZIP or APK from this page.','Plik jest o wiele za duży. Wybierz ZIP albo APK z tej strony.']);
+  tell('','clock',['Checking…','Sprawdzam…']);
+  let sum;
+  try{sum=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer())),one=>one.toString(16).padStart(2,'0')).join('')}
+  catch{
+    if(mine===turn)tell('bad','alert',['The file could not be read','Nie udało się odczytać pliku'],['Check that the download has finished, then choose it again.','Sprawdź, czy pobieranie się skończyło, i wybierz plik jeszcze raz.']);
+    return;
+  }
+  await load();
+  if(mine!==turn)return;
+  const found=sums.get(sum);
+  if(found){
+    const os=found.os==='windows'?'Windows':'Android',what=`${found.version}, build ${found.build}`,now=builds[found.os];
+    const old=!found.newest&&now;
+    tell(old?'':'good',old?'info':'check',old?['It matches, but it is an older version','Zgadza się, ale to starsza wersja']:['It matches','Zgadza się'],
+      [`This is Flit for ${os} ${what}, exactly as published on GitHub.${old?` The newest one is ${now.version}.`:''}`,`To Flit na ${os} ${what}, dokładnie taki jak na GitHubie.${old?` Najnowsza to ${now.version}.`:''}`],sum);
+  }else if(!sums.size)tell('','info',['There is nothing to compare with','Nie ma z czym porównać'],
+    ['GitHub did not answer. Try again in a moment, or compare this checksum with the .sha256 file of the build.','GitHub nie odpowiedział. Spróbuj za chwilę albo porównaj tę sumę z plikiem .sha256 danej wersji.'],sum);
+  else tell('bad','alert',['It does not match','Nie pasuje'],
+    ['No version on GitHub has this checksum. Do not run this file, download it again from this page. Choose the whole ZIP or APK, not a file taken out of it. Old versions removed from GitHub are not recognised.',
+      'Żadna wersja na GitHubie nie ma takiej sumy. Nie uruchamiaj tego pliku i pobierz go jeszcze raz z tej strony. Wybierz cały ZIP albo APK, a nie plik z jego środka. Starych wersji, usuniętych już z GitHuba, strona nie rozpozna.'],sum);
+}
+if(here&&window.crypto&&crypto.subtle){
+  here.hidden=false;
+  input.addEventListener('change',()=>{
+    if(input.files[0])verify(input.files[0]);
+    input.value='';
+  });
+  const files=event=>event.dataTransfer&&[...event.dataTransfer.types].includes('Files');
+  for(const name of ['dragenter','dragover'])check.addEventListener(name,event=>{if(files(event)){event.preventDefault();check.classList.add('over')}});
+  check.addEventListener('dragleave',event=>{if(!check.contains(event.relatedTarget))check.classList.remove('over')});
+  check.addEventListener('drop',event=>{
+    if(!files(event))return;
+    event.preventDefault();
+    check.classList.remove('over');
+    if(event.dataTransfer.files[0])verify(event.dataTransfer.files[0]);
+  });
+}
 })();
