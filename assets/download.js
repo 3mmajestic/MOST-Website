@@ -14,7 +14,7 @@ const size=bytes=>(bytes/1048576).toFixed(1).replace('.',Flit.polish?',':'.')+' 
 const day=iso=>{const at=new Date(iso);return isNaN(at)?'':at.toLocaleDateString(Flit.polish?'pl-PL':'en-GB',{day:'numeric',month:'long',year:'numeric'})};
 const builds={},sums=new Map();
 const agent=navigator.userAgent,phone=/android|iphone|ipad|ipod/i.test(agent);
-let asked=null,over=false,shown='windows';
+let asked=null,over=false,shown='windows',missingSum=false;
 
 // After a failure the next call asks again.
 function load(){
@@ -38,11 +38,12 @@ function load(){
         if(newest&&file)builds[os]={version,build,date:release.published_at,file:base+file.name,size:Number(file.size)||0,sum:sum&&base+sum.name,
           page:'https://github.com/3mmajestic/MOST-Project/releases/tag/'+release.tag_name};
         // GitHub works this checksum out itself when a file is published.
-        if(file&&/^sha256:[0-9a-f]{64}$/.test(file.digest))sums.set(file.digest.slice(7),{os,version,build,newest});
+        if(file&&typeof file.digest==='string'&&/^sha256:[0-9a-f]{64}$/i.test(file.digest))sums.set(file.digest.slice(7).toLowerCase(),{os,version,build,newest});
+        else missingSum=true;
         newest=false;
       }
     }
-  }).catch(()=>{asked=null}).then(()=>{over=true});
+  }).catch(()=>{asked=null;sums.clear();missingSum=false}).then(()=>{over=true});
 }
 
 const STEPS={
@@ -137,8 +138,9 @@ async function verify(file){
     const old=!found.newest&&now;
     tell(old?'':'good',old?'info':'check',old?['It matches, but it is an older version','Zgadza się, ale to starsza wersja']:['It matches','Zgadza się'],
       [`This is Flit for ${os} ${what}, exactly as published on GitHub.${old?` The newest one is ${now.version}.`:''}`,`To Flit na ${os} ${what}, dokładnie taki jak na GitHubie.${old?` Najnowsza to ${now.version}.`:''}`],sum);
-  }else if(!sums.size)tell('','info',['There is nothing to compare with','Nie ma z czym porównać'],
-    ['GitHub did not answer. Try again in a moment, or compare this checksum with the .sha256 file of the build.','GitHub nie odpowiedział. Spróbuj za chwilę albo porównaj tę sumę z plikiem .sha256 danej wersji.'],sum);
+  }else if(missingSum||!sums.size)tell('','info',['Could not verify this file','Nie udało się potwierdzić zgodności pliku'],
+    ['Some checksums are unavailable. Before opening the file, compare the SHA-256 below with the .sha256 file for the same build on GitHub. If they differ, do not open it.',
+      'Brakuje sum kontrolnych. Przed otwarciem pliku porównaj poniższą sumę SHA-256 z plikiem .sha256 tej samej wersji i kompilacji na GitHubie. Jeśli sumy się różnią, nie otwieraj pobranego pliku.'],sum);
   else tell('bad','alert',['It does not match','Nie pasuje'],
     ['No version on GitHub has this checksum. Do not run this file, download it again from this page. Choose the whole ZIP or APK, not a file taken out of it. Old versions removed from GitHub are not recognised.',
       'Żadna wersja na GitHubie nie ma takiej sumy. Nie uruchamiaj tego pliku i pobierz go jeszcze raz z tej strony. Wybierz cały ZIP albo APK, a nie plik z jego środka. Starych wersji, usuniętych już z GitHuba, strona nie rozpozna.'],sum);
