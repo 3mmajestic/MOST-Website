@@ -43,6 +43,7 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pl=()=>document.documentElement.lang==='pl';
 const t=(en,po)=>pl()?po:en;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const bilingual=(en,po)=>`<span data-en="${esc(en)}" data-pl="${esc(po)}">${esc(t(en,po))}</span>`;
 const I=(name,c='')=>`<svg class="ln ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${LINE[name]}"/></svg>`;
 const wing=(c='wing')=>`<svg class="${c}" viewBox="10 9 46 46" aria-hidden="true"><path fill="currentColor" d="${WING}"/></svg>`;
 const word=`<svg class="word" viewBox="0 0 122.5 72.5" aria-hidden="true"><path fill="currentColor" d="${WORD}"/><circle cx="72.2" cy="7.8" r="7.8" fill="#ff793d"/></svg>`;
@@ -150,6 +151,7 @@ class Sim{
 
   reset(draw=true){
     this.run++;
+    clearTimeout(this.pauseTimer);
     cancelAnimationFrame(this.raf);
     const past=(f,sent,day)=>({f,sent,peer:'laptop',day});
     const fresh=(keep,hist)=>({page:'',trail:[],files:[],text:'',compose:null,got:[],pick:null,on:true,light:false,keep,hist,
@@ -271,6 +273,7 @@ class Sim{
   unlink(say){
     const link=this.link;
     if(!link)return;
+    clearTimeout(this.pauseTimer);
     this.giveBack();
     this.link=null;this.move=null;
     for(const x of [link.a,link.b]){this.leave(x);if(say)this.toast(x,say,'warn')}
@@ -314,7 +317,7 @@ class Sim{
   offer(id,list){
     const s=this.s[id],to=this.other(id);
     s.files=s.files.filter(f=>!list.includes(f));
-    this.move={from:id,to,list,i:0,upTo:0,stage:'offer',bytes:0,follow:[],all:false,paused:false,closed:new Set()};
+    this.move={from:id,to,list,i:0,upTo:0,stage:'offer',bytes:0,follow:[],all:false,paused:false,pauseAfter:false,closed:new Set()};
     this.go(id,'transfer');
     this.log(()=>t(`${name(id)} asks: ${files(list.length)}, ${size(total(list))}`,`${name(id)} pyta: ${files(list.length)}, ${size(total(list))}`));
     const m=this.move;
@@ -340,13 +343,25 @@ class Sim{
     }else{m.stage='moving';this.roll()}
     this.draw();
   }
+  pause(m){
+    m.paused=true;
+    cancelAnimationFrame(this.raf);
+    this.pauseTimer=setTimeout(()=>{
+      if(this.move===m&&m.paused){this.resume(m);this.draw()}
+    },75000);
+  }
+  resume(m){
+    clearTimeout(this.pauseTimer);
+    m.paused=false;
+    this.roll();
+  }
   roll(){
     cancelAnimationFrame(this.raf);
     let last=performance.now();
     const m=this.move,step=at=>{
       if(this.move!==m||m.stage!=='moving')return;
       const f=m.list[m.i];
-      if(!m.paused)m.bytes=Math.min(f.size,m.bytes+f.size/m.takes*Math.min(.1,Math.max(0,at-last)/1000));
+      m.bytes=Math.min(f.size,m.bytes+f.size/m.takes*Math.min(.1,Math.max(0,at-last)/1000));
       last=at;
       this.patch();
       if(m.bytes>=f.size)this.arrived();else this.raf=requestAnimationFrame(step);
@@ -364,8 +379,12 @@ class Sim{
       this.log(()=>t(`${fname(f)}: SHA-256 matches, saved`,`${fname(f)}: suma SHA-256 się zgadza, zapisano`));
       m.i++;m.bytes=0;
       if(m.i<m.list.length){
-        if(m.i<m.upTo)this.startFile();
-        else{m.stage='offer';if(m.to==='laptop')this.accept();else this.draw()}
+        if(m.pauseAfter){
+          // The file is saved. Only the sender can continue the queue.
+          m.stage='between';
+          m.approvalUntil=Date.now()+120000;
+          this.draw();
+        }else this.nextFile(m);
       }else if(m.follow.length){
         const next=m.follow;
         this.move=null;
@@ -375,6 +394,10 @@ class Sim{
         this.draw();
       }
     });
+  }
+  nextFile(m){
+    if(m.i<m.upTo)this.startFile();
+    else{m.stage='offer';if(m.to==='laptop')this.accept();else this.draw()}
   }
   cut(){
     const m=this.move;
@@ -445,7 +468,17 @@ class Sim{
         this.log(()=>t(`Declined on: ${name(id)}`,`Odrzucono na: ${name(id)}`));
         break;
       }
-      case 'pause':m.paused=!m.paused;break;
+      case 'pause':
+        if(m?.from===id&&m.stage==='moving')m.paused?this.resume(m):this.pause(m);
+        break;
+      case 'pause-after':m.pauseAfter=!m.pauseAfter;break;
+      case 'continue':
+        if(m?.from===id&&m.stage==='between'){
+          m.pauseAfter=false;
+          if(Date.now()>=m.approvalUntil){m.all=false;m.upTo=m.i}
+          this.nextFile(m);
+        }
+        break;
       case 'stop':this.unlink(()=>t('Transfer cancelled and disconnected','Anulowano transfer i rozłączono'));break;
       case 'done':this.finish(id);break;
       case 'folder-show':this.toast(id,()=>t('There is no real folder in the demo.','W demie nie ma prawdziwego folderu.'),'info');break;
@@ -543,7 +576,7 @@ class Sim{
   // Only what changes with every frame of a transfer.
   patch(){
     const m=this.move;
-    if(!m||m.stage==='offer'||m.stage==='done')return;
+    if(!m||m.stage==='offer'||m.stage==='done'||m.stage==='between')return;
     const f=m.list[Math.min(m.i,m.list.length-1)];
     const part=m.stage==='saving'?1:m.bytes/f.size,percent=Math.floor(part*100)+'%';
     for(const level of this.host.querySelectorAll('.a-level')){
@@ -601,6 +634,7 @@ class Sim{
   moving(id){
     const m=this.move,f=m.list[Math.min(m.i,m.list.length-1)],p=this.other(id);
     const words=m.stage==='done'?(m.from===id?t('Sent!','Wysłane!'):t('Received!','Odebrane!')):m.stage==='offer'?t('Waiting for approval','Czekam na zgodę')
+      :m.stage==='between'?bilingual('Queue paused','Kolejka wstrzymana'):m.paused?t('Paused','Pauza')
       :`<span data-percent></span>, <span data-moved></span>`;
     return `<button type="button" class="a-tile a-moving t-${p}" data-a="transfer">${fileRow(f,words,I('next'))}<div class="a-bar"><i></i></div></button>`;
   }
@@ -662,23 +696,28 @@ class Sim{
   vTransfer(id,wide){
     const m=this.mine(id),p=this.other(id);
     if(!m)return this.vDevice(id,wide);
-    const sending=m.from===id,done=m.stage==='done',f=m.list[Math.min(m.i,m.list.length-1)];
-    const count=m.list.length,full=done||m.stage==='saving';
+    const sending=m.from===id,between=m.stage==='between',done=m.stage==='done'||between;
+    const count=m.list.length,full=done||m.stage==='saving',index=done?m.i-1:m.i,f=m.list[index];
     const percent=m.stage==='moving'&&!(m.paused&&sending);
     const title=done?(sending?t('Sent!','Wysłane!'):t('Received!','Odebrane!')):m.stage==='offer'?t('Waiting for\napproval','Czekam\nna zgodę'):m.stage==='checking'?t('Checking','Sprawdzam')
       :m.stage==='saving'?(sending?t('Almost\nthere','Jeszcze\nchwila'):t('Saving','Zapisuję')):t('Paused','Pauza');
     let line=done?(sending?t(`Saved on: ${name(p)}`,`Zapisane na: ${name(p)}`):t('Saved in: Downloads','Zapisano w: Pobrane')):m.stage==='offer'?t(`Accept the file on: ${name(p)}`,`Odbierz plik na: ${name(p)}`)
       :m.stage==='checking'?t('Reading the part received before','Czytam część odebraną wcześniej'):m.stage==='saving'?t('Checking the SHA-256 sum','Sprawdzam sumę SHA-256'):'<span data-moved></span>';
-    if(count>1&&!done)line+=`, ${t(`file ${Math.min(m.i+1,count)} of ${count}`,`plik ${Math.min(m.i+1,count)} z ${count}`)}`;
+    if(m.paused&&sending)line='<span data-percent></span>, '+bilingual('resumes by itself after 75 s','ruszy samo po 75 s');
+    if(between)line=sending?bilingual('Queue paused','Kolejka wstrzymana'):bilingual('Waiting for the next file','Czekam na kolejny plik');
+    if(count>1&&m.stage!=='done')line+=`, ${t(`file ${index+1} of ${count}`,`plik ${index+1} z ${count}`)}`;
     if(m.follow.length)line+=`, ${t('then ','potem ')+files(m.follow.length)}`;
-    const steps=count<2?'':`<div class="a-steps">${m.list.map((x,i)=>`<p class="${i===m.i?'n':''}">${i<m.i?I('check'):i===m.i?I(sending?'sent':'received'):'<i></i>'}${esc(fname(x))}</p>`).join('')}</div>`;
-    const words=`<div class="a-words">${percent?'<div class="a-pct" data-percent></div>':big(title).replace('a-big','a-big a-huge')}<div class="a-title">${esc(done&&count>1?files(count):fname(f))}</div><p class="a-line">${line}</p></div>${steps}`;
+    const steps=count<2?'':`<div class="a-steps">${m.list.map((x,i)=>`<p class="${!done&&i===index?'n':''}">${i<m.i?I('check'):!done&&i===index?I(sending?'sent':'received'):'<i></i>'}${esc(fname(x))}</p>`).join('')}</div>`;
+    const words=`<div class="a-words">${percent?'<div class="a-pct" data-percent></div>':big(title).replace('a-big','a-big a-huge')}<div class="a-title">${esc(m.stage==='done'&&count>1?files(count):fname(f))}</div><p class="a-line">${line}</p></div>${steps}`;
     const level=`<div class="a-level t-${p}${full?' full':''}">${words}<div class="a-fill" aria-hidden="true">${wing()}${words}</div>
       <div class="a-bar-top">${back()}<span class="one-line">${sending?t('To','Do'):t('From','Od')}: ${esc(name(p))}</span>${sending&&m.stage==='moving'?round(m.paused?'play':'pause',m.paused?t('Resume','Wznów'):t('Pause','Wstrzymaj'),'pause'):''}</div></div>`;
-    const buttons=done?act('check',t('Done','Gotowe'),'done',{c:'o b'})+(!sending&&id==='pc'?act('folder',t('Show in folder','Pokaż w folderze'),'folder-show',{c:wide?'b sm':''}):'')
+    const label=['Pause after this file','Pauza po tym pliku'];
+    const after=sending&&!done&&m.i+1<count?`<div class="a-tile a-row"><div>${bilingual(...label)}</div>${flip(m.pauseAfter,t(...label),'pause-after')}</div>`:'';
+    const buttons=between?(sending?act('play',bilingual('Send the rest','Wyślij dalej'),'continue',{c:'o b'}):'')+act('close',t('Stop','Zatrzymaj'),'stop',{c:wide?'b':''})
+      :done?act('check',t('Done','Gotowe'),'done',{c:'o b'})+(!sending&&id==='pc'?act('folder',t('Show in folder','Pokaż w folderze'),'folder-show',{c:wide?'b sm':''}):'')
       :act('close',t('Stop','Zatrzymaj'),'stop',{c:wide?'b':'',off:m.stage==='saving'})+(sending?act('plus',t('Add more','Dorzuć'),'more',{c:'o'+(wide?' b':'')}):'');
     const two=(buttons.match(/<button/g)||[]).length>1&&(wide||!done);
-    return level+`<div class="${two?'a-pair':'a-side'}">${buttons}</div>`;
+    return level+after+`<div class="${two?'a-pair':'a-side'}">${buttons}</div>`;
   }
 
   vQueue(id){
@@ -810,6 +849,12 @@ class Sim{
   }
 
   // One line for the person: what can be done now.
+  showHint(node,tourText){
+    const m=this.move;
+    if(m?.paused)node.innerHTML=bilingual('Sending resumes automatically after 75 seconds.','Wysyłka wznowi się sama po 75 sekundach.');
+    else if(m?.stage==='between')node.innerHTML=bilingual('Select “Send the rest” on the sending device.','Na urządzeniu nadawcy wybierz „Wyślij dalej”.');
+    else node.textContent=tourText||this.hint();
+  }
   hint(){
     const link=this.link,m=this.move,asked=['pc','phone'].filter(id=>this.waits(id));
     if(link&&link.stage==='linking')return t('Connecting…','Łączenie…');
@@ -834,7 +879,7 @@ function tour(host){
     steps.forEach((step,n)=>step.setAttribute('aria-pressed',String((sim.auto||calm)&&n===sim.step)));
     const now=steps[sim.step||0],bar=now.parentElement;
     if(bar.scrollWidth>bar.clientWidth)bar.scrollTo({left:now.offsetLeft-(bar.clientWidth-now.offsetWidth)/2,behavior:calm?'auto':'smooth'});
-    say.textContent=sim.auto||calm?now.dataset[pl()?'sayPl':'sayEn']:sim.hint();
+    sim.showHint(say,sim.auto||calm?now.dataset[pl()?'sayPl':'sayEn']:null);
     again.hidden=sim.auto||calm;
   };
   const start=n=>calm?sim.prepare(n):sim.play(n);
@@ -854,7 +899,7 @@ function demo(host){
   const sim=new Sim(host),find=id=>document.getElementById(id);
   const hint=find('demo-hint'),log=find('demo-log'),cut=find('demo-cut'),spy=find('demo-spy');
   const told=()=>{
-    hint.textContent=sim.hint();
+    sim.showHint(hint);
     cut.disabled=!sim.link;
     spy.setAttribute('aria-pressed',String(sim.twist));
   };
