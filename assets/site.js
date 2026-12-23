@@ -36,7 +36,8 @@ function show(){
 }
 window.Flit={get polish(){return language==='pl'},language:change,apply};
 
-document.addEventListener('DOMContentLoaded',()=>{
+// As soon as the page is read, before the other scripts have loaded.
+document.addEventListener('readystatechange',()=>{
   show();
   root.classList.remove('wait');
   document.getElementById('lang')?.addEventListener('click',()=>change(language==='pl'?'en':'pl'));
@@ -52,7 +53,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   });
 
   questions();
-});
+},{once:true});
 
 // The search on the FAQ page. A question can be linked to: faq/#audit
 function questions(){
