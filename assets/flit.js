@@ -225,7 +225,7 @@ class Sim{
       }else{
         if(this.link.stage==='open'){
           this.go(id,'device');
-          if(!this.busy(id)){this.finish(id);this.sendWaiting(id)}
+          this.finish(id);this.sendWaiting(id);
         }
         return;
       }
@@ -300,8 +300,16 @@ class Sim{
       this.toast(id,()=>t('Text sent','Tekst wysłany'));
       this.log(()=>t(`Text sent to: ${name(peer)}`,`Tekst wysłany na: ${name(peer)}`));
     }
-    if(s.files.length)this.offer(id,s.files.slice());
+    const m=this.mine(id);
+    if(s.files.length&&this.busy(id)){
+      // Behind the files on their way; while this side receives, they wait.
+      if(m.from===id)this.follow(id,s.files.splice(0));
+    }else if(s.files.length)this.offer(id,s.files.slice());
     this.draw();
+  }
+  follow(id,list){
+    this.move.follow.push(...list);
+    this.log(()=>t(`Added on the way: ${files(list.length)}`,`Dorzucono w trakcie: ${files(list.length)}`));
   }
   offer(id,list){
     const s=this.s[id],to=this.other(id);
@@ -394,8 +402,7 @@ class Sim{
         const list=[...s.pick.of].sort().map(n=>SAMPLES[id][n]),more=s.pick.more;
         s.pick=null;
         if(more&&m&&m.from===id&&m.stage!=='done'){
-          m.follow.push(...list);
-          this.log(()=>t(`Added on the way: ${files(list.length)}`,`Dorzucono w trakcie: ${files(list.length)}`));
+          this.follow(id,list);
         }else this.chosen(id,list,s.page==='device');
         break;
       }
@@ -445,7 +452,9 @@ class Sim{
       case 'again':{
         const f=s.hist[+arg].f,to=s.hist[+arg].peer;
         this.finish(id);s.files.push(f);
-        if(this.other(id)===to&&this.ready(id)&&!this.busy(id))this.offer(id,[f]);else this.open(id,to);
+        if(this.other(id)===to&&this.ready(id)&&!this.busy(id))this.offer(id,[f]);
+        else if(this.other(id)===to&&this.busy(id)&&m.from===id){s.files.pop();this.follow(id,[f])}
+        else this.open(id,to);
         break;
       }
       case 'forget-entry':s.hist.splice(+arg,1);break;
@@ -461,7 +470,9 @@ class Sim{
   chosen(id,list,now){
     const s=this.s[id];
     for(const f of list)if(!s.files.includes(f))s.files.push(f);
-    if(now&&this.ready(id)&&!this.busy(id))this.offer(id,list);
+    if(!now||!this.ready(id))return;
+    if(!this.busy(id))this.offer(id,list);
+    else if(this.move.from===id){s.files=s.files.filter(f=>!list.includes(f));this.follow(id,list)}
   }
   // Once a second: the time left to compare the code.
   second(){
@@ -565,15 +576,15 @@ class Sim{
   }
 
   vStart(id,wide){
-    const s=this.s[id],busy=this.busy(id),n=s.files.length,waiting=n||s.text;
+    const s=this.s[id],n=s.files.length,waiting=n||s.text;
     const title=!waiting?t('What are\nwe sending?','Co\nwysyłamy?'):!n?t('Text\nready','Tekst\ngotowy'):s.text?files(n)+'\n'+t('and a text','i tekst'):files(n);
-    const names=s.files.slice(0,2).map(fname).join(', ')+(n>2?t(` and ${n-2} more`,` i ${n-2} ${n===3?'inny':'inne'}`):'');
+    const names=s.files.slice(0,8).map(fname).join(', ');
     const line=n?`${size(total(s.files))}: ${esc(names)}`:s.text?t('Now choose a device.','Teraz wybierz urządzenie.')
       :id==='pc'?t('Choose files, then tap a device.','Wybierz pliki, a potem kliknij urządzenie.'):t('Choose, then pick a device.','Wybierz, a potem wskaż urządzenie.');
-    const first=`<div class="a-tile a-main t-flit a-hero"${busy?'':` data-a="${n?'list':'files'}"`}>${wing('a-art a-wing')}
+    const first=`<div class="a-tile a-main t-flit a-hero" data-a="${n?'list':'files'}">${wing('a-art a-wing')}
       ${big(title)}<p class="a-line${wide?'':' one-line'}">${line}</p>
-      <div class="a-pills">${waiting?pill('plus',t('Add','Dodaj'),'files',{off:busy})+(n?pill('file',t('List','Lista'),'list',{c:'q'}):'')+pill('close',t('Clear','Wyczyść'),'clear',{c:'q',off:busy})
-        :pill('file',t('Files','Pliki'),'files',{off:busy})+pill('folder','Folder','folder',{c:'q',off:busy})+pill('text',t('Text','Tekst'),'text',{c:'q',off:busy})}</div></div>`;
+      <div class="a-pills">${waiting?pill('plus',t('Add','Dodaj'),'files')+(n?pill('file',t('List','Lista'),'list',{c:'q'}):'')+pill('close',t('Clear','Wyczyść'),'clear',{c:'q'})
+        :pill('file',t('Files','Pliki'),'files')+pill('folder','Folder','folder',{c:'q'})+pill('text',t('Text','Tekst'),'text',{c:'q'})}</div></div>`;
     const peers=[id==='pc'?'phone':'pc','laptop'].filter(p=>!this.s[p]||this.s[p].on);
     const cells=!s.on?`<div class="a-tile a-nobody">${big(t('Nobody in sight','Nikogo nie widać'))}<p class="a-line">${t('Turn visibility on on both devices.','Włącz widoczność na obu urządzeniach.')}</p><div class="a-pills">${pill('',t('Turn on','Włącz'),'visible',{c:'o'})}</div></div>`
       :`<div class="a-cells">${peers.map(p=>this.peer(id,p)).join('')}${peers.length===1?`<button type="button" class="a-tile a-peer q" data-a="link">${I('qr')}<span class="a-name">${t('Add with\na QR code','Dodaj\nkodem QR')}</span></button>`:''}</div>`;
@@ -600,16 +611,16 @@ class Sim{
     const main=`<div class="a-tile a-main a-dev t-${p}">${I(WHO[p].glyph,'a-art a-glyph')}
       <div class="a-top">${round('back',t('Back','Wróć'),'back','on')}<span class="sp"></span>${round('shield',t('Security','Bezpieczeństwo'),'security','on')}${round('unlink',t('Disconnect','Rozłącz'),'unlink','on')}</div>
       ${big(twoLines(name(p)))}<p class="a-line a-state">${open?I('lock')+(s.knows.has(p)?t('Trusted, encrypted connection','Zaufane, połączenie szyfrowane'):t('Encrypted connection','Połączenie szyfrowane')):t('Connecting…','Łączenie…')}</p></div>`;
-    const first=sending?act('plus',t('Add more','Dorzuć'),'more',{c:'o b'}):n?act('sent',t('Send ','Wyślij ')+files(n),'send',{c:'o b',off:!free})
+    const first=sending?act('plus',n?t('Add ','Dorzuć ')+files(n):t('Add more','Dorzuć'),n?'send':'more',{c:'o b'}):n?act('sent',t('Send ','Wyślij ')+files(n),'send',{c:'o b',off:!free})
       :act('file',t('Send files','Wyślij pliki'),'files',{c:'o b',off:!free,next:true});
     const rows=s.hist.map((e,i)=>[e,i]).filter(([e])=>e.peer===p).slice(0,wide?4:3);
     const recent=`<div class="a-tile a-recent t-${p}"><div class="a-h">${t('Recent','Ostatnio')}</div>${!s.keep
       ?`<p class="a-quiet">${t('History is off. Turn it on to see the files sent and received here.','Historia jest wyłączona. Gdy ją włączysz, zobaczysz tu pliki wysłane i odebrane.')}</p><button type="button" class="a-link" data-a="history-on">${t('Turn history on','Włącz historię')}</button>`
       :!rows.length?`<p class="a-quiet">${t('Files exchanged with this device will appear here.','Tu pojawią się pliki wymienione z tym urządzeniem.')}</p>`
-      :rows.map(([e,i])=>this.entry(e,i,free,true)).join('')}</div>`;
+      :rows.map(([e,i])=>this.entry(e,i,free||sending,true)).join('')}</div>`;
     const more=wide?act(WHO[p==='laptop'?'phone':'laptop'].glyph,esc(name(p==='laptop'?'phone':'laptop')),'peer:'+(p==='laptop'?'phone':'laptop'),{c:`c t-${p==='laptop'?'phone':'laptop'}`,off:busy}):'';
     return `<div class="a-two">${main}<div class="a-side grow">${m&&!this.question(id)?this.moving(id):''}${first}
-      <div class="a-pair">${n&&!sending?act('file',t('List','Lista'),'list'):act('folder','Folder','folder',{off:!free})}${act('text',t('Text','Tekst'),'text',{off:!free})}</div>${recent}${more}</div></div>`;
+      <div class="a-pair">${n&&!sending?act('file',t('List','Lista'),'list'):act('folder','Folder','folder',{off:!free&&!sending})}${act('text',t('Text','Tekst'),'text',{off:!open})}</div>${recent}${more}</div></div>`;
   }
   entry(e,i,free,short){
     const word=e.sent?t('Sent','Wysłano'):t('Received','Odebrano');
@@ -653,7 +664,7 @@ class Sim{
     if(!m)return this.vDevice(id,wide);
     const sending=m.from===id,done=m.stage==='done',f=m.list[Math.min(m.i,m.list.length-1)];
     const count=m.list.length,full=done||m.stage==='saving';
-    const percent=m.stage==='moving'&&!m.paused;
+    const percent=m.stage==='moving'&&!(m.paused&&sending);
     const title=done?(sending?t('Sent!','Wysłane!'):t('Received!','Odebrane!')):m.stage==='offer'?t('Waiting for\napproval','Czekam\nna zgodę'):m.stage==='checking'?t('Checking','Sprawdzam')
       :m.stage==='saving'?(sending?t('Almost\nthere','Jeszcze\nchwila'):t('Saving','Zapisuję')):t('Paused','Pauza');
     let line=done?(sending?t(`Saved on: ${name(p)}`,`Zapisane na: ${name(p)}`):t('Saved in: Downloads','Zapisano w: Pobrane')):m.stage==='offer'?t(`Accept the file on: ${name(p)}`,`Odbierz plik na: ${name(p)}`)
@@ -663,7 +674,7 @@ class Sim{
     const steps=count<2?'':`<div class="a-steps">${m.list.map((x,i)=>`<p class="${i===m.i?'n':''}">${i<m.i?I('check'):i===m.i?I(sending?'sent':'received'):'<i></i>'}${esc(fname(x))}</p>`).join('')}</div>`;
     const words=`<div class="a-words">${percent?'<div class="a-pct" data-percent></div>':big(title).replace('a-big','a-big a-huge')}<div class="a-title">${esc(done&&count>1?files(count):fname(f))}</div><p class="a-line">${line}</p></div>${steps}`;
     const level=`<div class="a-level t-${p}${full?' full':''}">${words}<div class="a-fill" aria-hidden="true">${wing()}${words}</div>
-      <div class="a-bar-top">${back()}<span class="one-line">${sending?t('To','Do'):t('From','Od')}: ${esc(name(p))}</span>${sending&&m.stage==='moving'&&id==='phone'?round(m.paused?'play':'pause',m.paused?t('Resume','Wznów'):t('Pause','Wstrzymaj'),'pause'):''}</div></div>`;
+      <div class="a-bar-top">${back()}<span class="one-line">${sending?t('To','Do'):t('From','Od')}: ${esc(name(p))}</span>${sending&&m.stage==='moving'?round(m.paused?'play':'pause',m.paused?t('Resume','Wznów'):t('Pause','Wstrzymaj'),'pause'):''}</div></div>`;
     const buttons=done?act('check',t('Done','Gotowe'),'done',{c:'o b'})+(!sending&&id==='pc'?act('folder',t('Show in folder','Pokaż w folderze'),'folder-show',{c:wide?'b sm':''}):'')
       :act('close',t('Stop','Zatrzymaj'),'stop',{c:wide?'b':'',off:m.stage==='saving'})+(sending?act('plus',t('Add more','Dorzuć'),'more',{c:'o'+(wide?' b':'')}):'');
     const two=(buttons.match(/<button/g)||[]).length>1&&(wide||!done);
@@ -671,13 +682,13 @@ class Sim{
   }
 
   vQueue(id){
-    const s=this.s[id],busy=this.busy(id);
+    const s=this.s[id];
     return this.titled(t('To send','Do wysłania'),`<p class="a-quiet a-lead">${t('The files go one by one to the device you choose on the start screen.','Pliki polecą po kolei do urządzenia, które wybierzesz na ekranie startowym.')}</p>
       ${!s.files.length&&!s.text?`<div class="a-tile a-quiet">${t('The list is empty.','Lista jest pusta.')}</div>`:''}
       ${s.text?`<div class="a-tile a-row">${I('text')}<div>${esc(s.text)}</div>${round('close',t('Remove the text','Usuń tekst'),'drop-text','s in')}</div>`:''}
-      ${s.files.length?`<div class="a-tile a-files"><div class="a-h">${files(s.files.length)}, ${size(total(s.files))}</div>${s.files.map((f,i)=>fileRow(f,`${kind(f)}, ${size(f.size)}`,round('close',t('Remove from the list','Usuń z listy'),'drop:'+i,'s in',busy))).join('')}</div>`:''}
-      <div class="a-pair">${act('plus',t('Add files','Dodaj pliki'),'files',{c:'o',off:busy})}${act('folder','Folder','folder',{off:busy})}</div>
-      ${s.files.length?act('close',t('Clear the list','Wyczyść listę'),'clear',{off:busy}):''}`);
+      ${s.files.length?`<div class="a-tile a-files"><div class="a-h">${files(s.files.length)}, ${size(total(s.files))}</div>${s.files.map((f,i)=>fileRow(f,`${kind(f)}, ${size(f.size)}`,round('close',t('Remove from the list','Usuń z listy'),'drop:'+i,'s in'))).join('')}</div>`:''}
+      <div class="a-pair">${act('plus',t('Add files','Dodaj pliki'),'files',{c:'o'})}${act('folder','Folder','folder')}</div>
+      ${s.files.length?act('close',t('Clear the list','Wyczyść listę'),'clear'):''}`);
   }
   vHistory(id){
     const s=this.s[id],open=!this.busy(id);

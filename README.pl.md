@@ -30,7 +30,7 @@ Flit to rozwijana aplikacja, która przesyła pliki i tekst prosto między Windo
 | iPhone | W planach |
 | Kod źródłowy | Publiczny w [MOST-Project](https://github.com/3mmajestic/MOST-Project), MIT |
 
-Windows 0.1.29-dev i Android 0.3.31-dev mają GUI 3.0, nowy wygląd z kafli, i przeszły łącznie 409 testów automatycznych. W naszych testach telefon i komputer osiągały przez Wi-Fi około 50–65 MiB/s. Po zerwaniu połączenia odebrana część jest trzymana do 24 godzin: wyślij ten sam plik ponownie, a ruszy od miejsca przerwania.
+Windows 0.1.30-dev i Android 0.3.32-dev mają GUI 3.0, nowy wygląd z kafli, i przeszły łącznie 412 testów automatycznych. W naszych testach telefon i komputer osiągały przez Wi-Fi około 50–65 MiB/s. Po zerwaniu połączenia odebrana część jest trzymana do 24 godzin: wyślij ten sam plik ponownie, a ruszy od miejsca przerwania.
 
 Flit jest niezależnym projektem hobbystycznym, bez nastawienia na zysk i bez ustalonej daty premiery. Nie wysyłaj poufnych plików ani jedynej kopii czegoś ważnego.
 
