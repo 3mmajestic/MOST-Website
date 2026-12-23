@@ -75,7 +75,7 @@ a.tile:active{translate:0 0}
 .round svg{width:22px;height:22px}
 
 /* Header */
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px)}
+.top{position:sticky;top:0;z-index:20;background:#0c0b0ae8;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .top .wrap{display:flex;align-items:center;gap:10px;min-height:76px}
 .brand{display:flex;align-items:center;gap:10px;margin:0 auto 0 8px;text-decoration:none}
 .brand .wing{width:38px;height:38px;color:var(--orange)}
