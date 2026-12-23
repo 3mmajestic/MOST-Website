@@ -18,39 +18,38 @@
 
 </div>
 
-Flit is an application in development for direct, encrypted file sharing over a local network. The goal is a free, open-source, cross-platform experience without cloud transfers, ads or mandatory accounts.
+Flit is an app in development that sends files and text straight between Windows and Android on a local network, encrypted from end to end. No cloud, no ads and no accounts. It was called MOST until Windows 0.1.28 and Android 0.3.30.
 
-## Key features
+## Status
 
-| Feature | Status |
+| | |
 | --- | --- |
-| Local network transfers | Experimental |
-| Encrypted connections | Experimental |
-| No cloud, ads or mandatory accounts | Design goal |
-| Free app, no subscriptions | Project goal |
-| Open source and multiple platforms | Planned |
+| Files, folders, text and links in both directions | Works, in test builds |
+| Encrypted connections, trusted devices, QR pairing | Work; no independent security audit yet |
+| Windows and Android | Development builds |
+| iPhone | Planned |
+| Source code | Public in [MOST-Project](https://github.com/3mmajestic/MOST-Project), MIT |
 
-## Development status
+Windows 0.1.29-dev and Android 0.3.31-dev bring GUI 3.0, a new look made of tiles, and passed 409 automated tests in total. In our tests a phone and a computer reached about 50–65 MiB/s over Wi-Fi. If the connection drops, the received part is kept for up to 24 hours: send the same file again and it continues where it stopped.
 
-Windows 0.1.27-dev and Android 0.3.29-dev passed 341 automated tests in total, including stability tests of long, repeated and interrupted transfers. Transfers between a phone and a computer over Wi-Fi reached about 50–65 MiB/s in our tests. Both apps install signed test builds from this repository's releases.
+Flit is an independent, non-commercial hobby project with no fixed release date. Do not send confidential files or the only copy of something important.
 
-Both apps stream data in 64 KiB binary blocks. If the connection drops, the received part is kept for up to 24 hours: send the same file again and it continues where it stopped. SHA-256 still checks the whole file.
+Get the development builds from the [Download page](https://3mmajestic.github.io/MOST-Website/download/); each one starts with a risk warning. The apps update themselves from the releases of this repository.
 
-Flit is an independent, non-commercial hobby project with no fixed release date. Security and privacy are priorities, but the app has not undergone an independent security audit.
+## The website
 
-Download the development builds from the [Download page](https://3mmajestic.github.io/MOST-Website/download/); each one starts with a risk warning. Latest information: [roadmap](https://3mmajestic.github.io/MOST-Website/roadmap/).
+This repository holds the website and the releases, not the source code of the apps. HTML, CSS and JavaScript without a build step, published by GitHub Pages from `main`.
 
-## Website and demo
+| File | What it does |
+| --- | --- |
+| `assets/site.css`, `assets/site.js` | The look of every page, the language, the menu, the search on the FAQ page |
+| `assets/flit.css`, `assets/flit.js` | A simulation of the app: the tour on the home page and the [demo](https://3mmajestic.github.io/MOST-Website/demo/). Nothing real is read or sent |
+| `assets/download.js`, `assets/risk.js` | The newest builds from GitHub and the warning before a download |
+| `assets/icons.svg` | Icons, the same as in the apps |
 
-This repository contains the Flit website, not the application source code.
-
-The [demo](https://3mmajestic.github.io/MOST-Website/demo/) showcases the GUI 2.0 concept and simulates connections and transfers - it does not transfer real files.
+Texts are in the pages in both languages, in `data-en` and `data-pl`. Fonts: Bricolage Grotesque and DM Sans, SIL Open Font License 1.1 (`assets/fonts`).
 
 [Roadmap](https://3mmajestic.github.io/MOST-Website/roadmap/) · [FAQ](https://3mmajestic.github.io/MOST-Website/faq/) · [Security](https://3mmajestic.github.io/MOST-Website/security/) · [Privacy](https://3mmajestic.github.io/MOST-Website/privacy/)
-
-## Technology
-
-HTML, CSS and JavaScript. Published through GitHub Pages from the `main` branch.
 
 ## A note from the author
 
