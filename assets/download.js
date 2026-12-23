@@ -1,8 +1,8 @@
 // The download page: finds the newest builds of this project on GitHub.
 (()=>{
 'use strict';
-const api='https://api.github.com/repos/3mmajestic/MOST-Website/releases?per_page=40';
-const all='https://github.com/3mmajestic/MOST-Website/releases';
+const api='https://api.github.com/repos/3mmajestic/MOST-Project/releases?per_page=40';
+const all='https://github.com/3mmajestic/MOST-Project/releases';
 const box=document.getElementById('get'),tabs=[...document.querySelectorAll('.system')];
 if(!box)return;
 const quote=text=>text.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
@@ -25,12 +25,12 @@ function load(){
       const release=list.find(one=>!one.draft&&typeof one.tag_name==='string'&&form.test(one.tag_name));
       if(!release)continue;
       const [,version,build]=release.tag_name.match(form);
-      const base='https://github.com/3mmajestic/MOST-Website/releases/download/'+release.tag_name+'/';
+      const base='https://github.com/3mmajestic/MOST-Project/releases/download/'+release.tag_name+'/';
       const known=file=>file&&typeof file.name==='string'&&/^[A-Za-z0-9._-]+$/.test(file.name)&&file.browser_download_url===base+file.name;
       const file=release.assets.find(one=>known(one)&&one.name.endsWith(os==='windows'?'.zip':'.apk'));
       const sum=release.assets.find(one=>known(one)&&one.name.endsWith('.sha256'));
       if(file)builds[os]={version,build,date:release.published_at,file:base+file.name,size:Number(file.size)||0,sum:sum&&base+sum.name,
-        page:'https://github.com/3mmajestic/MOST-Website/releases/tag/'+release.tag_name};
+        page:'https://github.com/3mmajestic/MOST-Project/releases/tag/'+release.tag_name};
     }
   }).catch(()=>{});
 }

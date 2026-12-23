@@ -34,11 +34,11 @@ Windows 0.1.29-dev and Android 0.3.31-dev bring GUI 3.0, a new look made of tile
 
 Flit is an independent, non-commercial hobby project with no fixed release date. Do not send confidential files or the only copy of something important.
 
-Get the development builds from the [Download page](https://3mmajestic.github.io/MOST-Website/download/); each one starts with a risk warning. The apps update themselves from the releases of this repository.
+Get the development builds from the [Download page](https://3mmajestic.github.io/MOST-Website/download/); each one starts with a risk warning. The apps update themselves from the [releases of MOST-Project](https://github.com/3mmajestic/MOST-Project/releases); builds up to 0.1.28 / 0.3.30 are in the releases of this repository.
 
 ## The website
 
-This repository holds the website and the releases, not the source code of the apps. HTML, CSS and JavaScript without a build step, published by GitHub Pages from `main`.
+This repository holds the website, not the source code of the apps. HTML, CSS and JavaScript without a build step, published by GitHub Pages from `main`.
 
 | File | What it does |
 | --- | --- |

@@ -34,11 +34,11 @@ Windows 0.1.29-dev i Android 0.3.31-dev mają GUI 3.0, nowy wygląd z kafli, i p
 
 Flit jest niezależnym projektem hobbystycznym, bez nastawienia na zysk i bez ustalonej daty premiery. Nie wysyłaj poufnych plików ani jedynej kopii czegoś ważnego.
 
-Wersje rozwojowe pobierzesz ze [strony Pobierz](https://3mmajestic.github.io/MOST-Website/download/); każda zaczyna od ostrzeżenia o ryzyku. Aplikacje aktualizują się same z wydań tego repozytorium.
+Wersje rozwojowe pobierzesz ze [strony Pobierz](https://3mmajestic.github.io/MOST-Website/download/); każda zaczyna od ostrzeżenia o ryzyku. Aplikacje aktualizują się same z [wydań MOST-Project](https://github.com/3mmajestic/MOST-Project/releases); wersje do 0.1.28 / 0.3.30 są w wydaniach tego repozytorium.
 
 ## Strona
 
-To repozytorium zawiera stronę i wydania, nie kod aplikacji. HTML, CSS i JavaScript bez etapu budowania, publikowane przez GitHub Pages z gałęzi `main`.
+To repozytorium zawiera stronę, nie kod aplikacji. HTML, CSS i JavaScript bez etapu budowania, publikowane przez GitHub Pages z gałęzi `main`.
 
 | Plik | Co robi |
 | --- | --- |
