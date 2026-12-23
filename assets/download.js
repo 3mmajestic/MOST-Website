@@ -53,7 +53,7 @@ function draw(){
   const os=shown,[tone,glyph]=LOOK[os],art=icon(glyph,'art ln');
   if(os==='ios'||os==='other'){
     const phone=os==='ios';
-    box.innerHTML=`<section class="tile main ${tone}">${art}<h2 ${phone?T('Flit for iPhone','Flit na iPhone’a'):T('Flit for macOS and Linux','Flit na macOS i Linuksa')}></h2>
+    box.innerHTML=`<section class="tile main later ${tone}">${art}<h2 ${phone?T('Flit for iPhone','Flit na iPhone’a'):T('Flit for macOS and Linux','Flit na macOS i Linuksa')}></h2>
       <p class="lead" ${phone?T('Planned next. There is nothing to download yet.','Następny w planach. Nie ma jeszcze czego pobrać.'):T('Planned after Windows, Android and iPhone.','W planach po Windows, Androidzie i iPhonie.')}></p>
       <div class="pills"><a class="pill ink" href="../${phone?'devlog/ios':'roadmap'}/" ${phone?T('See the plan','Zobacz plan'):T('Roadmap','Plan rozwoju')}></a></div></section>
       <section class="tile article"><h2 ${T('Meanwhile','Tymczasem')}></h2><p ${T('Flit works between Windows computers and Android phones. You can try the interface in the browser.','Flit działa między komputerami z Windows i telefonami z Androidem. Wygląd i obsługę możesz wypróbować w przeglądarce.')}></p>
