@@ -111,7 +111,7 @@ function drawLinux(){
       <p ${T('To uninstall','Aby odinstalować')}></p><code>sudo apt remove flit-transfer</code>
       <h3>TAR.GZ</h3>
       <p ${T('Extract the archive and run the program from the extracted folder.','Rozpakuj archiwum i uruchom program z rozpakowanego folderu.')}></p>
-      <code>./Flit/most</code>
+      <code>./flit-transfer/most</code>
     </section>
     <section class="tile article">
       <h2 ${T('Updates and network','Aktualizacje i sieć')}></h2>
