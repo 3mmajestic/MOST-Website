@@ -84,10 +84,10 @@ function drawLinux(){
   const log=`<a href="../devlog/linux/" ${T('Linux devlog','Dziennik Linuksa')}></a>`;
   if(!build){
     const status=!over?T('Checking for releases…','Sprawdzam wydania…')
-      :asked?T('We’re preparing the first Linux test release.','Przygotowujemy pierwsze wydanie testowe na Linuksa.')
+      :asked?T('No Linux build found. Please try GitHub.','Nie znaleziono wydania na Linuksa. Sprawdź na GitHubie.')
       :T('Could not check releases. Please try GitHub.','Nie udało się sprawdzić wydań. Sprawdź na GitHubie.');
     box.innerHTML=`<section class="tile main sky"><h2>Linux</h2><p class="lead" ${status}></p>
-      <div class="links">${log}${over&&!asked?`<a href="${all}">GitHub</a>`:''}</div></section>`;
+      <div class="links">${log}${over?`<a href="${all}">GitHub</a>`:''}</div></section>`;
     return Flit.apply(box);
   }
   const {base,packages,manifest,version,build:number,date}=build;

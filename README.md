@@ -27,7 +27,7 @@ Flit is an app in development that sends files and text straight between Windows
 | Files, folders, text and links in both directions | Works, in test builds |
 | Encrypted connections, trusted devices, QR pairing | Work; no independent security audit yet |
 | Windows and Android | Development builds |
-| Linux | First test release in development. Transfers tested both ways between Linux Mint 22.3 and an Android phone. |
+| Linux | First test build. An earlier prototype sent files both ways between Linux Mint 22.3 and an Android phone. |
 | iPhone | Prototype tested only in a simulator. Development has resumed. No download or release date. |
 | Source code | Public in [MOST-Project](https://github.com/3mmajestic/MOST-Project), MIT |
 
