@@ -30,7 +30,7 @@ Flit is an app in development that sends files and text straight between Windows
 | iPhone | Prototype tested only in a simulator. Development has resumed. No download or release date. |
 | Source code | Public in [MOST-Project](https://github.com/3mmajestic/MOST-Project), MIT |
 
-Windows 0.1.34-dev and Android 0.3.36-dev have GUI 3.0, a new look made of tiles. If the connection drops, the received part is kept for up to 24 hours: send the same file again and it continues where it stopped.
+Windows 0.1.35-dev and Android 0.3.37-dev have GUI 3.0, a new look made of tiles. If the connection drops, the received part is kept for up to 24 hours: send the same file again and it continues where it stopped.
 
 Flit is an independent, non-commercial hobby project with no fixed release date. Do not send confidential files or the only copy of something important.
 
