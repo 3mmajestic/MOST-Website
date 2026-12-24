@@ -35,6 +35,10 @@ Windows 0.1.37-dev i Android 0.3.40-dev mają GUI 3.0, nowy wygląd z kafli. Po 
 
 Linux 0.1.3-dev (build 4), Windows 0.1.37-dev (build 52) i Android 0.3.40-dev (build 52). Zaznacz kółko na kafelku każdego urządzenia, do którego chcesz wysłać te same pliki i tekst. Flit łączy się z każdym po kolei i sprawdza jego klucz albo prosi o porównanie kodów. Odbiorcy nie muszą aktualizować aplikacji. Po krótkiej przerwie w sieci Flit sam wznawia wyszukiwanie. Szuka urządzeń także bez routera, na przykład gdy dwa komputery są połączone kablem.
 
+Gdy wybierasz z listy urządzenie o takiej samej nazwie jak inne, Flit prosi o porównanie kodów przy każdym nowym połączeniu, nawet przy jednym odbiorcy. Po zmianie nazwy zaufanego urządzenia wystarczy raz porównać kody i pozwolić Flitowi zapamiętać nową nazwę, o ile nie używa jej inne urządzenie.
+
+Nowości czekają jeszcze na próby na prawdziwym telefonie i komputerze z Windows. Na Linuksie nie sprawdziliśmy ręcznie GNOME, KDE ani Xfce.
+
 Flit jest niezależnym projektem hobbystycznym, bez nastawienia na zysk i bez ustalonej daty premiery. Nie wysyłaj poufnych plików ani jedynej kopii czegoś ważnego.
 
 Wersje rozwojowe pobierzesz ze [strony Pobierz](https://3mmajestic.github.io/MOST-Website/download/); każda zaczyna od ostrzeżenia o ryzyku. Aplikacje aktualizują się same z [wydań MOST-Project](https://github.com/3mmajestic/MOST-Project/releases); wersje do 0.1.28 / 0.3.30 są w wydaniach tego repozytorium.
