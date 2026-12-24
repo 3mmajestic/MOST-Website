@@ -101,7 +101,24 @@ function drawLinux(){
       <a href="${base+name}.sig" ${T('Package signature','Podpis paczki')}></a></div>
       <div class="links">${i?log+`<a href="${all}" ${T('All builds','Wszystkie wersje')}></a>`
         :`<a href="${base+manifest}">Manifest</a><a href="${base+manifest}.sig" ${T('Manifest signature','Podpis manifestu')}></a>`}</div></section>`;
-  }).join('');
+  }).join('')+`
+    <section class="tile article">
+      <h2 ${T('Installing','Instalacja')}></h2>
+      <p ${T('Linux Mint 21+, Ubuntu 22.04+ or Debian 12+, 64-bit Intel or AMD. Run these commands in the download folder.','Linux Mint 21+, Ubuntu 22.04+ lub Debian 12+, 64-bitowy Intel lub AMD. Wpisz polecenia w folderze z pobraną paczką.')}></p>
+      <h3>DEB</h3>
+      <p><code>sudo apt install ./${packages[0]}</code></p>
+      <p ${T('Start Flit','Uruchom Flit')}></p><code>flit-transfer</code>
+      <p ${T('To uninstall','Aby odinstalować')}></p><code>sudo apt remove flit-transfer</code>
+      <h3>TAR.GZ</h3>
+      <p ${T('Extract the archive and run the program from the extracted folder.','Rozpakuj archiwum i uruchom program z rozpakowanego folderu.')}></p>
+      <code>./Flit/most</code>
+    </section>
+    <section class="tile article">
+      <h2 ${T('Updates and network','Aktualizacje i sieć')}></h2>
+      <p ${T('Flit tells you about new versions and opens this page. You install updates yourself.','Flit informuje o nowej wersji i otwiera tę stronę. Aktualizację instalujesz samodzielnie.')}></p>
+      <p ${T('If your firewall blocks Flit, allow UDP 45873 and TCP 45874 only on your trusted local network.','Jeśli zapora blokuje Flit, zezwól na ruch UDP 45873 i TCP 45874 tylko w zaufanej sieci lokalnej.')}></p>
+      <a href="https://github.com/3mmajestic/MOST-Project/blob/main/linux/flit-public-key.pem" ${T('Public key for checking signatures','Klucz publiczny do sprawdzania podpisów')}></a>
+    </section>`;
   Flit.apply(box);
 }
 

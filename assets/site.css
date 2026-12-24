@@ -346,3 +346,5 @@ footer .say,footer .fine{grid-column:1/-1}
 .risk-actions .risk-go:disabled{opacity:.4;cursor:not-allowed}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+
+.get code{overflow-wrap:anywhere}
