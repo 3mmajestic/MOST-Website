@@ -200,7 +200,7 @@ async function verify(file){
     const os=found.os==='linux'?'Linux':found.os==='windows'?'Windows':'Android',what=`${found.version}, build ${found.build}`,now=builds[found.os];
     const old=!found.newest&&now;
     tell(old?'':'good',old?'info':'check',old?['It matches, but it is an older version','Zgadza się, ale to starsza wersja']:['It matches','Zgadza się'],
-      [`This is Flit for ${os} ${what}, exactly as published on GitHub.${old?` The newest one is ${now.version}.`:''}`,`To Flit na ${os} ${what}, dokładnie taki jak na GitHubie.${old?` Najnowsza to ${now.version}.`:''}`],sum);
+      [`This is Flit for ${os} ${what}, exactly as published on GitHub.${old?` The newest one is ${now.version}.`:''}`,`To Flit (${os}) ${what}, dokładnie taki jak na GitHubie.${old?` Najnowsza to ${now.version}.`:''}`],sum);
   }else if(missingSum||!sums.size)tell('','info',['Could not verify this file','Nie udało się potwierdzić zgodności pliku'],
     [(missingSum?'Some checksums are unavailable.':'GitHub did not respond. Try again shortly.')+' Before opening the file, compare the SHA-256 below with the .sha256 file for the same build on GitHub. If they differ, do not open it.',
       (missingSum?'Brakuje sum kontrolnych.':'GitHub nie odpowiedział. Spróbuj za chwilę.')+' Przed otwarciem pliku porównaj poniższą sumę SHA-256 z plikiem .sha256 tej samej wersji i kompilacji na GitHubie. Jeśli sumy się różnią, nie otwieraj pobranego pliku.'],sum);
