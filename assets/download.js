@@ -16,6 +16,13 @@ const builds={},sums=new Map();
 const agent=navigator.userAgent,phone=/android|iphone|ipad|ipod/i.test(agent);
 let asked=null,over=false,shown='windows',missingSum=false;
 
+function remember(digest,info){
+  if(typeof digest==='string'&&/^sha256:[0-9a-f]{64}$/i.test(digest)){
+    const key=digest.slice(7).toLowerCase();
+    if(!sums.has(key))sums.set(key,info);
+  }else missingSum=true;
+}
+
 // After a failure the next call asks again.
 function load(){
   if(asked)return asked;
@@ -24,7 +31,7 @@ function load(){
     if(!answer.ok)throw new Error(answer.status);
     return answer.json();
   }).then(list=>{
-    for(const os of ['windows','android']){
+    for(const os of ['windows','android','linux']){
       // Only well-formed releases of this repository, never raw API text in HTML.
       const form=new RegExp('^'+os+'-(\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}(?:-[a-z0-9]{1,12})?)-b(\\d{1,9})$');
       let newest=true;
@@ -33,13 +40,25 @@ function load(){
         const [,version,build]=release.tag_name.match(form);
         const base='https://github.com/3mmajestic/MOST-Project/releases/download/'+release.tag_name+'/';
         const known=file=>file&&typeof file.name==='string'&&/^[A-Za-z0-9._-]+$/.test(file.name)&&file.browser_download_url===base+file.name;
+        if(os==='linux'){
+          const stem='MOST-Linux-'+version+'-b'+build;
+          const packages=[stem+'-amd64.deb',stem+'-x64.tar.gz'];
+          const manifest=stem+'.release';
+          const names=[manifest,manifest+'.sig',...packages.flatMap(name=>[name,name+'.sha256',name+'.sig'])];
+          const assets=new Map(release.assets.filter(known).map(one=>[one.name,one]));
+          // Do not offer a partial upload or mix files from different builds.
+          if(!names.every(name=>assets.get(name)?.state==='uploaded'&&assets.get(name).size>0))continue;
+          if(newest)builds.linux={version,build,base,manifest,packages,date:release.published_at};
+          for(const name of packages)remember(assets.get(name).digest,{os,version,build,newest});
+          newest=false;
+          continue;
+        }
         const file=release.assets.find(one=>known(one)&&one.name.endsWith(os==='windows'?'.zip':'.apk'));
         const sum=release.assets.find(one=>known(one)&&one.name.endsWith('.sha256'));
         if(newest&&file)builds[os]={version,build,date:release.published_at,file:base+file.name,size:Number(file.size)||0,sum:sum&&base+sum.name,
           page:'https://github.com/3mmajestic/MOST-Project/releases/tag/'+release.tag_name};
         // GitHub works this checksum out itself when a file is published.
-        if(file&&typeof file.digest==='string'&&/^sha256:[0-9a-f]{64}$/i.test(file.digest))sums.set(file.digest.slice(7).toLowerCase(),{os,version,build,newest});
-        else missingSum=true;
+        remember(file?.digest,{os,version,build,newest});
         newest=false;
       }
     }
@@ -58,13 +77,40 @@ const STEPS={
 };
 const NEEDS={windows:['Windows 10 or 11, 64-bit. No installer: the app runs from its folder.','Windows 10 lub 11, 64-bit. Bez instalatora: aplikacja działa z folderu.'],
   android:['An Android phone on the same Wi-Fi network as your other device.','Telefon z Androidem w tej samej sieci Wi-Fi co drugie urządzenie.']};
-const LOOK={windows:['mint','computer'],android:['yellow','phone'],ios:['violet','phone'],other:['sky','laptop']};
+const LOOK={linux:['sky','laptop'],windows:['mint','computer'],android:['yellow','phone'],ios:['violet','phone'],other:['sky','laptop']};
+
+function drawLinux(){
+  const build=builds.linux;
+  const log=`<a href="../devlog/linux/" ${T('Linux devlog','Dziennik Linuksa')}></a>`;
+  if(!build){
+    const status=!over?T('Checking for releases…','Sprawdzam wydania…')
+      :asked?T('We’re preparing the first Linux test release.','Przygotowujemy pierwsze wydanie testowe na Linuksa.')
+      :T('Could not check releases. Please try GitHub.','Nie udało się sprawdzić wydań. Sprawdź na GitHubie.');
+    box.innerHTML=`<section class="tile main sky"><h2>Linux</h2><p class="lead" ${status}></p>
+      <div class="links">${log}${over&&!asked?`<a href="${all}">GitHub</a>`:''}</div></section>`;
+    return Flit.apply(box);
+  }
+  const {base,packages,manifest,version,build:number,date}=build;
+  box.innerHTML=packages.map((name,i)=>{
+    const format=i?'TAR.GZ':'DEB';
+    return `<section class="tile main ${i?'mint':'sky'}"><h2>Linux · ${format}</h2>
+      <p>${version}, build ${number} · ${day(date)}</p>
+      <p ${i?T('Archive for x86-64 Linux.','Archiwum dla Linuksa x86-64.'):T('Package for Debian-based systems (amd64).','Pakiet dla systemów opartych na Debianie (amd64).')}></p>
+      <a class="big dl-button" href="${base+name}" download>${icon('received')}<span ${T('Download '+format,'Pobierz '+format)}></span></a>
+      <div class="links"><a href="${base+name}.sha256">SHA-256</a>
+      <a href="${base+name}.sig" ${T('Package signature','Podpis paczki')}></a></div>
+      <div class="links">${i?log+`<a href="${all}" ${T('All builds','Wszystkie wersje')}></a>`
+        :`<a href="${base+manifest}">Manifest</a><a href="${base+manifest}.sig" ${T('Manifest signature','Podpis manifestu')}></a>`}</div></section>`;
+  }).join('');
+  Flit.apply(box);
+}
 
 function draw(){
+  if(shown==='linux')return drawLinux();
   const os=shown,[tone,glyph]=LOOK[os],art=icon(glyph,'art ln');
   if(os==='ios'||os==='other'){
     const phone=os==='ios';
-    box.innerHTML=`<section class="tile main later ${tone}">${art}<h2 ${phone?T('Flit for iPhone','Flit na iPhone’a'):T('Flit for macOS and Linux','Flit na macOS i Linuksa')}></h2>
+    box.innerHTML=`<section class="tile main later ${tone}">${art}<h2 ${phone?T('Flit for iPhone','Flit na iPhone’a'):T('Flit for macOS','Flit na macOS')}></h2>
       <p class="lead" ${phone?T('We’ve resumed work on the iPhone prototype. It has only been tested in a simulator. There is no download or release date.','Wznowiliśmy prace nad prototypem na iPhone’a. Testowaliśmy go tylko w symulatorze. Nie ma wersji do pobrania ani daty wydania.'):T('Planned for later. No release date.','W dalszych planach. Bez daty wydania.')}></p>
       <div class="pills"><a class="pill ink" href="../${phone?'devlog/ios':'roadmap'}/" ${phone?T('About the prototype','O prototypie'):T('Roadmap','Plan rozwoju')}></a></div></section>
       <section class="tile article"><h2 ${T('Meanwhile','Tymczasem')}></h2><p ${T('Flit works between Windows computers and Android phones. You can try the interface in the browser.','Flit działa między komputerami z Windows i telefonami z Androidem. Wygląd i obsługę możesz wypróbować w przeglądarce.')}></p>
@@ -96,7 +142,7 @@ function show(os,first){
   box.setAttribute('aria-labelledby','tab-'+os);
   if(!first||!place())try{history.replaceState(null,'','#'+os)}catch{}
   draw();
-  if(os==='windows'||os==='android')load().then(()=>{if(shown===os)draw()});
+  if(os==='windows'||os==='android'||os==='linux')load().then(()=>{if(shown===os)draw()});
 }
 tabs.forEach((tab,n)=>{
   tab.addEventListener('click',()=>show(tab.dataset.os));
@@ -111,7 +157,7 @@ tabs.forEach((tab,n)=>{
 document.addEventListener('flit-language',draw);
 const chosen=()=>{const os=location.hash.slice(1);return Object.hasOwn(LOOK,os)?os:null};
 addEventListener('hashchange',()=>{const os=chosen();if(os&&os!==shown)show(os)});
-show(chosen()||(/android/i.test(agent)?'android':/iphone|ipad|ipod/i.test(agent)?'ios':/mac os x|linux|cros/i.test(agent)&&!/windows/i.test(agent)?'other':'windows'),true);
+show(chosen()||(/android/i.test(agent)?'android':/iphone|ipad|ipod/i.test(agent)?'ios':/linux/i.test(agent)&&!/windows|cros/i.test(agent)?'linux':/mac os x|cros/i.test(agent)&&!/windows/i.test(agent)?'other':'windows'),true);
 
 // Checking a downloaded file. It is read here, in the browser, and sent nowhere.
 const check=document.getElementById('check'),here=document.getElementById('check-here'),input=document.getElementById('check-file'),answer=document.getElementById('check-answer');
@@ -122,7 +168,7 @@ function tell(kind,glyph,title,text,sum){
 }
 async function verify(file){
   const mine=++turn;
-  if(file.size>300*1048576)return tell('bad','alert',['This is not a Flit build','To nie jest paczka Flit'],['The file is far too large. Choose the ZIP or APK from this page.','Plik jest o wiele za duży. Wybierz ZIP albo APK z tej strony.']);
+  if(file.size>300*1048576)return tell('bad','alert',['This is not a Flit build','To nie jest paczka Flit'],['The file is far too large. Choose the ZIP, APK, DEB or TAR.GZ from this page.','Plik jest o wiele za duży. Wybierz ZIP, APK, DEB albo TAR.GZ z tej strony.']);
   tell('','clock',['Checking…','Sprawdzam…']);
   let sum;
   try{sum=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer())),one=>one.toString(16).padStart(2,'0')).join('')}
@@ -134,7 +180,7 @@ async function verify(file){
   if(mine!==turn)return;
   const found=sums.get(sum);
   if(found){
-    const os=found.os==='windows'?'Windows':'Android',what=`${found.version}, build ${found.build}`,now=builds[found.os];
+    const os=found.os==='linux'?'Linux':found.os==='windows'?'Windows':'Android',what=`${found.version}, build ${found.build}`,now=builds[found.os];
     const old=!found.newest&&now;
     tell(old?'':'good',old?'info':'check',old?['It matches, but it is an older version','Zgadza się, ale to starsza wersja']:['It matches','Zgadza się'],
       [`This is Flit for ${os} ${what}, exactly as published on GitHub.${old?` The newest one is ${now.version}.`:''}`,`To Flit na ${os} ${what}, dokładnie taki jak na GitHubie.${old?` Najnowsza to ${now.version}.`:''}`],sum);
@@ -142,8 +188,8 @@ async function verify(file){
     [(missingSum?'Some checksums are unavailable.':'GitHub did not respond. Try again shortly.')+' Before opening the file, compare the SHA-256 below with the .sha256 file for the same build on GitHub. If they differ, do not open it.',
       (missingSum?'Brakuje sum kontrolnych.':'GitHub nie odpowiedział. Spróbuj za chwilę.')+' Przed otwarciem pliku porównaj poniższą sumę SHA-256 z plikiem .sha256 tej samej wersji i kompilacji na GitHubie. Jeśli sumy się różnią, nie otwieraj pobranego pliku.'],sum);
   else tell('bad','alert',['It does not match','Nie pasuje'],
-    ['No version on GitHub has this checksum. Do not run this file, download it again from this page. Choose the whole ZIP or APK, not a file taken out of it. Old versions removed from GitHub are not recognised.',
-      'Żadna wersja na GitHubie nie ma takiej sumy. Nie uruchamiaj tego pliku i pobierz go jeszcze raz z tej strony. Wybierz cały ZIP albo APK, a nie plik z jego środka. Starych wersji, usuniętych już z GitHuba, strona nie rozpozna.'],sum);
+    ['No version on GitHub has this checksum. Do not run this file, download it again from this page. Choose the whole ZIP, APK, DEB or TAR.GZ, not a file taken out of it. Old versions removed from GitHub are not recognised.',
+      'Żadna wersja na GitHubie nie ma takiej sumy. Nie uruchamiaj tego pliku i pobierz go jeszcze raz z tej strony. Wybierz cały ZIP, APK, DEB albo TAR.GZ, a nie plik z jego środka. Starych wersji, usuniętych już z GitHuba, strona nie rozpozna.'],sum);
 }
 if(here&&window.crypto&&crypto.subtle){
   here.hidden=false;

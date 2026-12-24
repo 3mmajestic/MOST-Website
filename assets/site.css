@@ -267,7 +267,7 @@ details a{color:var(--accent);text-underline-offset:3px}
 .system[aria-selected=false]{background:var(--panel);color:var(--ink)}
 .system[aria-selected=false] span{color:var(--muted)}
 .system[aria-selected=true]{background:var(--tile,var(--ink));color:var(--dark)}
-@media(min-width:900px){.systems{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:900px){.systems{grid-template-columns:repeat(5,1fr)}}
 .get{display:grid;gap:var(--gap);margin-top:var(--gap)}
 .get .main{display:flex;flex-direction:column;justify-content:flex-end;gap:14px;min-height:340px}
 .get .main .art{right:-2%;top:-5%;width:min(34%,170px)}
