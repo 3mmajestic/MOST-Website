@@ -31,9 +31,13 @@ Flit is an app in development that sends files and text straight between Windows
 | iPhone | Prototype tested only in a simulator. Development has resumed. No download or release date. |
 | Source code | Public in [MOST-Project](https://github.com/3mmajestic/MOST-Project), MIT |
 
-Windows 0.1.36-dev and Android 0.3.39-dev have GUI 3.0, a new look made of tiles. If the connection drops, the received part is kept for up to 24 hours: send the same file again and it continues where it stopped.
+Windows 0.1.37-dev and Android 0.3.40-dev have GUI 3.0, a new look made of tiles. If the connection drops, the received part is kept for up to 24 hours: send the same file again and it continues where it stopped.
 
-Linux 0.1.2-dev (build 3) and Windows support Ctrl+V. Android has a Flit tile in Quick Settings. All three builds show photo previews and let you enable automatic receipt for individual trusted devices. The new features still need testing on a real phone and Windows PC. We have not manually tested GNOME, KDE or Xfce on Linux.
+Linux 0.1.3-dev (build 4), Windows 0.1.37-dev (build 52) and Android 0.3.40-dev (build 52). Select the circle on each device’s tile to send the same files and text to several devices. Flit connects to each in turn and checks its key or asks you to compare codes. Recipients can keep their current version. Flit now resumes discovery after a brief network outage. It also keeps looking for devices without a router, for example when two computers are connected directly by cable.
+
+If you pick a device from the list and another device has the same name, Flit asks you to compare codes on every new connection, even for a single recipient. After you rename a trusted device, compare codes once and let Flit remember the new name. This works if no other device uses that name.
+
+We haven’t tested these changes on a real phone or Windows PC yet. On Linux, we haven’t manually tested GNOME, KDE or Xfce.
 
 Flit is an independent, non-commercial hobby project with no fixed release date. Do not send confidential files or the only copy of something important.
 
