@@ -26,14 +26,14 @@ Flit is an app in development that sends files and text straight between Windows
 | --- | --- |
 | Files, folders, text and links in both directions | Works, in test builds |
 | Encrypted connections, trusted devices, QR pairing | Work; no independent security audit yet |
-| Windows and Android | Development builds |
-| Linux | Test build. In the project owner’s tests, version 0.1.0-dev (build 1) sent data both ways with an Android phone and with a Windows computer. |
+| Windows and Android | Beta versions |
+| Linux | Beta version. In the project owner’s tests, version 0.1.0-dev (build 1) sent data both ways with an Android phone and with a Windows computer. |
 | iPhone | Prototype tested only in a simulator. Development has resumed. No download or release date. |
 | Source code | Public in [MOST-Project](https://github.com/3mmajestic/MOST-Project), MIT |
 
-Windows 0.1.37-dev and Android 0.3.40-dev have GUI 3.0, a new look made of tiles. If the connection drops, the received part is kept for up to 24 hours: send the same file again and it continues where it stopped.
+Windows 0.4.0-beta and Android 0.4.0-beta have GUI 3.0, a new look made of tiles. If the connection drops, the received part is kept for up to 24 hours: send the same file again and it continues where it stopped.
 
-Linux 0.1.3-dev (build 4), Windows 0.1.37-dev (build 52) and Android 0.3.40-dev (build 52). Select the circle on each device’s tile to send the same files and text to several devices. Flit connects to each in turn and checks its key or asks you to compare codes. Recipients can keep their current version. Flit now resumes discovery after a brief network outage. It also keeps looking for devices without a router, for example when two computers are connected directly by cable.
+Linux 0.4.0-beta (build 5), Windows 0.4.0-beta (build 53) and Android 0.4.0-beta (build 53). Select the circle on each device’s tile to send the same files and text to several devices. Flit connects to each in turn and checks its key or asks you to compare codes. Recipients can keep their current version. Flit now resumes discovery after a brief network outage. It also keeps looking for devices without a router, for example when two computers are connected directly by cable.
 
 If you pick a device from the list and another device has the same name, Flit asks you to compare codes on every new connection, even for a single recipient. After you rename a trusted device, compare codes once and let Flit remember the new name. This works if no other device uses that name.
 
@@ -41,7 +41,7 @@ We haven’t tested these changes on a real phone or Windows PC yet. On Linux, w
 
 Flit is an independent, non-commercial hobby project with no fixed release date. Do not send confidential files or the only copy of something important.
 
-Get the development builds from the [Download page](https://3mmajestic.github.io/MOST-Website/download/); each one starts with a risk warning. The apps update themselves from the [releases of MOST-Project](https://github.com/3mmajestic/MOST-Project/releases); builds up to 0.1.28 / 0.3.30 are in the releases of this repository.
+Get the beta versions from the [Download page](https://3mmajestic.github.io/MOST-Website/download/); each one starts with a risk warning. On Linux, install updates manually. Windows and Android can update from the [releases of MOST-Project](https://github.com/3mmajestic/MOST-Project/releases); builds up to 0.1.28 / 0.3.30 are in the releases of this repository.
 
 ## The website
 
