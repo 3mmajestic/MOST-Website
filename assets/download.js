@@ -1,5 +1,5 @@
-// The download page: finds the newest builds of this project on GitHub and
-// checks a downloaded file against them.
+// The download page: finds the newest builds of this project on GitHub, offers
+// the iPhone test version and checks a downloaded file against them.
 (()=>{
 'use strict';
 const api='https://api.github.com/repos/3mmajestic/MOST-Project/releases?per_page=40';
@@ -14,6 +14,9 @@ const size=bytes=>(bytes/1048576).toFixed(1).replace('.',Flit.polish?',':'.')+' 
 const day=iso=>{const at=new Date(iso);return isNaN(at)?'':at.toLocaleDateString(Flit.polish?'pl-PL':'en-GB',{day:'numeric',month:'long',year:'numeric'})};
 const builds={},sums=new Map();
 const agent=navigator.userAgent,phone=/android|iphone|ipad|ipod/i.test(agent);
+// The iPhone build is a file of this website, not a release on GitHub.
+const IPHONE={version:'0.3.40',build:'52',date:'2026-12-26',size:9069638,file:'MOST-iOS-0.3.40-b52-unsigned.ipa',
+  sum:'611b7f68a359b8b21c00bbff11b4a9ae88ef32bfec823138b69dbcd21932ce45'};
 let asked=null,over=false,shown='windows',missingSum=false;
 
 function remember(digest,info){
@@ -77,9 +80,15 @@ const STEPS={
     ['Open it and allow installing apps from your browser or file manager when Android asks.','Otwórz go i zezwól na instalowanie aplikacji z przeglądarki lub menedżera plików, gdy Android zapyta.'],
     ['Open Flit and allow notifications, so it can tell you about incoming files in the background.','Otwórz Flit i zezwól na powiadomienia, aby informował o przychodzących plikach w tle.'],
     ['Turn on update checks in Settings → Updates to get new builds inside the app.','Włącz sprawdzanie aktualizacji w Ustawienia → Aktualizacje, aby dostawać nowe wersje w aplikacji.']],
+  ios:[['Download the IPA. It is unsigned, so it does not open with a tap.','Pobierz plik IPA. Nie ma podpisu, więc nie zainstaluje się po dotknięciu.'],
+    ['Sign and install it with your Apple Account, using a tool for installing apps from outside the App Store, for example <a href="https://sidestore.io/" target="_blank" rel="noopener">SideStore</a>. We haven’t tested Flit with it ourselves.','Podpisz go i zainstaluj ze swoim kontem Apple, narzędziem do aplikacji spoza App Store, na przykład <a href="https://sidestore.io/" target="_blank" rel="noopener">SideStore</a>. Sami nie sprawdzaliśmy go jeszcze z Flitem.'],
+    ['If the iPhone does not open the app, trust your account in Settings → General → VPN & Device Management, and turn on Developer Mode in Settings → Privacy & Security.','Jeśli iPhone nie chce otworzyć aplikacji, zaufaj swojemu kontu w Ustawienia → Ogólne → VPN i zarządzanie urządzeniem oraz włącz Tryb dewelopera w Ustawienia → Prywatność i ochrona.'],
+    ['Open Flit and let it find devices on local networks.','Otwórz Flit i pozwól mu znajdować urządzenia w sieciach lokalnych.'],
+    ['Keep Flit on the screen during a transfer: iOS soon stops apps in the background.','W trakcie przesyłania nie wychodź z Flit: iOS szybko zatrzymuje aplikacje w tle.']],
 };
 const NEEDS={windows:['Windows 10 or 11, 64-bit. No installer: the app runs from its folder.','Windows 10 lub 11, 64-bit. Bez instalatora: aplikacja działa z folderu.'],
-  android:['An Android phone on the same Wi-Fi network as your other device.','Telefon z Androidem w tej samej sieci Wi-Fi co drugie urządzenie.']};
+  android:['An Android phone on the same Wi-Fi network as your other device.','Telefon z Androidem w tej samej sieci Wi-Fi co drugie urządzenie.'],
+  ios:['iOS 15 or newer; tested on one iPhone with iOS 26 or newer. With a free Apple account the signature lasts 7 days, then you have to renew it. The app does not update itself.','iOS 15 lub nowszy; sprawdzony na jednym iPhonie z iOS 26 lub nowszym. Przy bezpłatnym koncie Apple podpis działa 7 dni i trzeba go odnawiać. Aplikacja sama się nie aktualizuje.']};
 const LOOK={linux:['sky','laptop'],windows:['mint','computer'],android:['yellow','phone'],ios:['violet','phone'],other:['sky','laptop']};
 
 function drawLinux(){
@@ -125,15 +134,27 @@ function drawLinux(){
   Flit.apply(box);
 }
 
+const installing=os=>`<section class="tile article"><h2 ${T('Installing','Instalacja')}></h2><ol class="steps">${STEPS[os].map(([en,pl])=>`<li><span ${T(en,pl)}></span></li>`).join('')}</ol><p class="end" ${T(...NEEDS[os])}></p></section>`;
+
+function drawPhone(){
+  const {version,build,date,size:bytes,file}=IPHONE,[tone,glyph]=LOOK.ios;
+  box.innerHTML=`<section class="tile main ${tone}">${icon(glyph,'art ln')}<h2>iPhone</h2><p class="lead">${say('Test version','Wersja testowa')} ${version}, build ${build}<br>${day(date)}, ${size(bytes)}</p>
+    <p ${T('It works on a real iPhone, apart from a few bugs we are still fixing.','Działa na prawdziwym iPhonie, oprócz kilku błędów, które jeszcze poprawiamy.')}></p>
+    <a class="big dl-button" href="${file}" download>${icon('received')}<span ${T('Download the IPA','Pobierz IPA')}></span></a>
+    <div class="links"><a href="${file}.sha256" ${T('SHA-256 checksum','Suma SHA-256')}></a><a href="../devlog/ios/" ${T('iPhone devlog','Dziennik iPhone’a')}></a></div></section>
+    ${installing('ios')}`;
+  Flit.apply(box);
+}
+
 function draw(){
   if(shown==='linux')return drawLinux();
+  if(shown==='ios')return drawPhone();
   const os=shown,[tone,glyph]=LOOK[os],art=icon(glyph,'art ln');
-  if(os==='ios'||os==='other'){
-    const phone=os==='ios';
-    box.innerHTML=`<section class="tile main later ${tone}">${art}<h2 ${phone?T('Flit for iPhone','Flit na iPhone’a'):T('Flit for macOS','Flit na macOS')}></h2>
-      <p class="lead" ${phone?T('We’ve resumed work on the iPhone prototype. It has only been tested in a simulator. There is no download or release date.','Wznowiliśmy prace nad prototypem na iPhone’a. Testowaliśmy go tylko w symulatorze. Nie ma wersji do pobrania ani daty wydania.'):T('Planned for later. No release date.','W dalszych planach. Bez daty wydania.')}></p>
-      <div class="pills"><a class="pill ink" href="../${phone?'devlog/ios':'roadmap'}/" ${phone?T('About the prototype','O prototypie'):T('Roadmap','Plan rozwoju')}></a></div></section>
-      <section class="tile article"><h2 ${T('Meanwhile','Tymczasem')}></h2><p ${T('Flit works between Windows computers and Android phones. You can try the interface in the browser.','Flit działa między komputerami z Windows i telefonami z Androidem. Wygląd i obsługę możesz wypróbować w przeglądarce.')}></p>
+  if(os==='other'){
+    box.innerHTML=`<section class="tile main later ${tone}">${art}<h2 ${T('Flit for macOS','Flit na macOS')}></h2>
+      <p class="lead" ${T('Planned for later. No release date.','W dalszych planach. Bez daty wydania.')}></p>
+      <div class="pills"><a class="pill ink" href="../roadmap/" ${T('Roadmap','Plan rozwoju')}></a></div></section>
+      <section class="tile article"><h2 ${T('Meanwhile','Tymczasem')}></h2><p ${T('Flit works on Windows, Linux and Android, and there is a test version for iPhone. You can try the interface in the browser.','Flit działa na Windows, Linuksie i Androidzie, a na iPhone’a jest wersja testowa. Wygląd i obsługę możesz wypróbować w przeglądarce.')}></p>
       <div class="pills"><a class="pill inner" href="../demo/" ${T('Open the demo','Otwórz demo')}></a></div></section>`;
     return Flit.apply(box);
   }
@@ -146,7 +167,7 @@ function draw(){
     ${build?`<a class="big dl-button" href="${build.file}" download>${icon('received')}<span ${os==='windows'?T('Download the ZIP','Pobierz ZIP'):T('Download the APK','Pobierz APK')}></span></a>`
       :`<a class="big${waiting?'':' dl-button'}" href="${all}"${waiting?' aria-disabled="true"':' target="_blank" rel="noopener"'}>${icon(waiting?'clock':'out')}<span ${waiting?T('One moment','Chwila'):T('Open the builds on GitHub','Otwórz wersje na GitHubie')}></span></a>`}
     <div class="links">${build&&build.sum?`<a href="${build.sum}" ${T('SHA-256 checksum','Suma SHA-256')}></a>`:''}${build?`<a href="${build.page}" target="_blank" rel="noopener" ${T('Release notes','Opis wersji')}></a>`:''}<a href="${all}" target="_blank" rel="noopener" ${T('All builds','Wszystkie wersje')}></a></div></section>
-    <section class="tile article"><h2 ${T('Installing','Instalacja')}></h2><ol class="steps">${STEPS[os].map(([en,pl])=>`<li><span ${T(en,pl)}></span></li>`).join('')}</ol><p class="end" ${T(...NEEDS[os])}></p></section>`;
+    ${installing(os)}`;
   Flit.apply(box);
 }
 
@@ -188,7 +209,7 @@ function tell(kind,glyph,title,text,sum){
 }
 async function verify(file){
   const mine=++turn;
-  if(file.size>300*1048576)return tell('bad','alert',['This is not a Flit build','To nie jest paczka Flit'],['The file is far too large. Choose the ZIP, APK, DEB or TAR.GZ from this page.','Plik jest o wiele za duży. Wybierz ZIP, APK, DEB albo TAR.GZ z tej strony.']);
+  if(file.size>300*1048576)return tell('bad','alert',['This is not a Flit build','To nie jest paczka Flit'],['The file is far too large. Choose the ZIP, APK, DEB, TAR.GZ or IPA from this page.','Plik jest o wiele za duży. Wybierz ZIP, APK, DEB, TAR.GZ albo IPA z tej strony.']);
   tell('','clock',['Checking…','Sprawdzam…']);
   let sum;
   try{sum=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer())),one=>one.toString(16).padStart(2,'0')).join('')}
@@ -196,6 +217,9 @@ async function verify(file){
     if(mine===turn)tell('bad','alert',['The file could not be read','Nie udało się odczytać pliku'],['Check that the download has finished, then choose it again.','Sprawdź, czy pobieranie się skończyło, i wybierz plik jeszcze raz.']);
     return;
   }
+  if(mine!==turn)return;
+  if(sum===IPHONE.sum)return tell('good','check',['It matches','Zgadza się'],
+    [`This is Flit for iPhone ${IPHONE.version}, build ${IPHONE.build}, exactly as published on this page.`,`To Flit (iPhone) ${IPHONE.version}, build ${IPHONE.build}, dokładnie taki jak na tej stronie.`],sum);
   await load();
   if(mine!==turn)return;
   const found=sums.get(sum);
@@ -208,8 +232,8 @@ async function verify(file){
     [(missingSum?'Some checksums are unavailable.':'GitHub did not respond. Try again shortly.')+' Before opening the file, compare the SHA-256 below with the .sha256 file for the same build on GitHub. If they differ, do not open it.',
       (missingSum?'Brakuje sum kontrolnych.':'GitHub nie odpowiedział. Spróbuj za chwilę.')+' Przed otwarciem pliku porównaj poniższą sumę SHA-256 z plikiem .sha256 tej samej wersji i kompilacji na GitHubie. Jeśli sumy się różnią, nie otwieraj pobranego pliku.'],sum);
   else tell('bad','alert',['It does not match','Nie pasuje'],
-    ['No version on GitHub has this checksum. Do not run this file, download it again from this page. Choose the whole ZIP, APK, DEB or TAR.GZ, not a file taken out of it. Old versions removed from GitHub are not recognised.',
-      'Żadna wersja na GitHubie nie ma takiej sumy. Nie uruchamiaj tego pliku i pobierz go jeszcze raz z tej strony. Wybierz cały ZIP, APK, DEB albo TAR.GZ, a nie plik z jego środka. Starych wersji, usuniętych już z GitHuba, strona nie rozpozna.'],sum);
+    ['No published version has this checksum. Do not run this file, download it again from this page. Choose the whole ZIP, APK, DEB, TAR.GZ or IPA, not a file taken out of it. Old versions that are no longer published are not recognised.',
+      'Żadna opublikowana wersja nie ma takiej sumy. Nie uruchamiaj tego pliku i pobierz go jeszcze raz z tej strony. Wybierz cały ZIP, APK, DEB, TAR.GZ albo IPA, a nie plik z jego środka. Starych wersji, których już nie publikujemy, strona nie rozpozna.'],sum);
 }
 if(here&&window.crypto&&crypto.subtle){
   here.hidden=false;
