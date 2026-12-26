@@ -1,4 +1,4 @@
-// The warning about development builds, shown before every download.
+// The warning about beta versions, shown before every download.
 // Nothing about it is stored or sent anywhere.
 (()=>{
 'use strict';
@@ -6,7 +6,7 @@ const T=(en,pl)=>`data-en="${en}" data-pl="${pl}"`;
 const veil=document.createElement('div');
 veil.className='risk-veil';
 veil.innerHTML=`<div class="risk-box" role="dialog" aria-modal="true" aria-labelledby="risk-title">
-<div class="tile red"><h2 id="risk-title" ${T('A development build','Wersja rozwojowa')}></h2><p ${T('For testing only.','Tylko do testów.')}></p></div>
+<div class="tile red"><h2 id="risk-title" ${T('Beta version','Wersja beta')}></h2><p ${T('For testing only.','Tylko do testów.')}></p></div>
 <div class="tile body"><ul class="bullets">
 <li ${T('Flit is at an early stage of development and may contain bugs: a transfer can stop, and a file can be damaged or not saved at all.','Flit jest we wczesnej fazie rozwoju i może zawierać błędy: transfer może się przerwać, a plik może zostać uszkodzony albo nie zostać zapisany.')}></li>
 <li ${T('The app has not had an independent security audit. Do not send confidential data or the only copy of an important file.','Aplikacja nie przeszła niezależnego audytu bezpieczeństwa. Nie przesyłaj poufnych danych ani jedynych kopii ważnych plików.')}></li>
