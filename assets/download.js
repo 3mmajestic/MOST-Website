@@ -35,8 +35,10 @@ function load(){
       // Only well-formed releases of this repository, never raw API text in HTML.
       const form=new RegExp('^'+os+'-(\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}(?:-[a-z0-9]{1,12})?)-b(\\d{1,9})$');
       let newest=true;
-      for(const release of list){
-        if(release.draft||typeof release.tag_name!=='string'||!form.test(release.tag_name))continue;
+      const matches=list.filter(release=>!release.draft&&typeof release.tag_name==='string'&&form.test(release.tag_name));
+      const number=release=>Number(release.tag_name.match(form)[2]);
+      matches.sort((a,b)=>number(b)-number(a));
+      for(const release of matches){
         const [,version,build]=release.tag_name.match(form);
         const base='https://github.com/3mmajestic/MOST-Project/releases/download/'+release.tag_name+'/';
         const known=file=>file&&typeof file.name==='string'&&/^[A-Za-z0-9._-]+$/.test(file.name)&&file.browser_download_url===base+file.name;
@@ -54,8 +56,9 @@ function load(){
           continue;
         }
         const file=release.assets.find(one=>known(one)&&one.name.endsWith(os==='windows'?'.zip':'.apk'));
-        const sum=release.assets.find(one=>known(one)&&one.name.endsWith('.sha256'));
-        if(newest&&file)builds[os]={version,build,date:release.published_at,file:base+file.name,size:Number(file.size)||0,sum:sum&&base+sum.name,
+        if(!file||file.state!=='uploaded'||!(file.size>0))continue;
+        const sum=release.assets.find(one=>known(one)&&one.name===file.name+'.sha256'&&one.state==='uploaded'&&one.size>0);
+        if(newest)builds[os]={version,build,date:release.published_at,file:base+file.name,size:Number(file.size)||0,sum:sum&&base+sum.name,
           page:'https://github.com/3mmajestic/MOST-Project/releases/tag/'+release.tag_name};
         // GitHub works this checksum out itself when a file is published.
         remember(file?.digest,{os,version,build,newest});
