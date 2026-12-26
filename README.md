@@ -10,7 +10,7 @@
 
 **Different devices. One connection.**
 
-![Status: In development](https://img.shields.io/badge/Status-In%20development-ff793d?style=flat-square) ![Platforms: Windows + Android](https://img.shields.io/badge/Platforms-Windows%20%2B%20Android-ff793d?style=flat-square) ![Planned price: Free](https://img.shields.io/badge/Planned%20price-Free-ff793d?style=flat-square)
+![Status: In development](https://img.shields.io/badge/Status-In%20development-ff793d?style=flat-square) ![Platforms: Windows, Android, Linux, iPhone](https://img.shields.io/badge/Platforms-Windows%20%7C%20Android%20%7C%20Linux%20%7C%20iPhone-ff793d?style=flat-square) ![Planned price: Free](https://img.shields.io/badge/Planned%20price-Free-ff793d?style=flat-square)
 
 <table align="center"><tr><td><strong>🇬🇧 English ✓</strong></td><td><a href="README.pl.md">🇵🇱 Polski</a></td></tr></table>
 
@@ -18,7 +18,7 @@
 
 </div>
 
-Flit is an app in development that sends files and text straight between Windows and Android on a local network, encrypted from end to end. No cloud, no ads and no accounts. It was called MOST until Windows 0.1.28 and Android 0.3.30.
+Flit is an app in development that sends files and text straight between Windows, Android, Linux and iPhone on a local network, encrypted from end to end. No cloud, no ads and no accounts. It was called MOST until Windows 0.1.28 and Android 0.3.30.
 
 ## Status
 
@@ -28,7 +28,7 @@ Flit is an app in development that sends files and text straight between Windows
 | Encrypted connections, trusted devices, QR pairing | Work; no independent security audit yet |
 | Windows and Android | Beta versions |
 | Linux | Beta version. In the project owner’s tests, version 0.1.0-dev (build 1) sent data both ways with an Android phone and with a Windows computer. |
-| iPhone | Prototype tested only in a simulator. Development has resumed. No download or release date. |
+| iPhone | Test version 0.3.40 (build 52). On the project owner’s iPhone everything works apart from a few bugs. Not tested with Linux yet. You sign and install the IPA yourself; there is no release date for a stable version. |
 | Source code | Public in [MOST-Project](https://github.com/3mmajestic/MOST-Project), MIT |
 
 Windows 0.4.0-beta and Android 0.4.0-beta have GUI 3.0, a new look made of tiles. If the connection drops, the received part is kept for up to 24 hours: send the same file again and it continues where it stopped.
@@ -41,7 +41,7 @@ We haven’t tested these changes on a real phone or Windows PC yet. On Linux, w
 
 Flit is an independent, non-commercial hobby project with no fixed release date. Do not send confidential files or the only copy of something important.
 
-Get the beta versions from the [Download page](https://3mmajestic.github.io/MOST-Website/download/); each one starts with a risk warning. On Linux, install updates manually. Windows and Android can update from the [releases of MOST-Project](https://github.com/3mmajestic/MOST-Project/releases); builds up to 0.1.28 / 0.3.30 are in the releases of this repository.
+Get the beta versions from the [Download page](https://3mmajestic.github.io/MOST-Website/download/); each one starts with a risk warning. On Linux and iPhone, install updates manually. Windows and Android can update from the [releases of MOST-Project](https://github.com/3mmajestic/MOST-Project/releases); builds up to 0.1.28 / 0.3.30 are in the releases of this repository.
 
 ## The website
 
@@ -52,6 +52,7 @@ This repository holds the website, not the source code of the apps. HTML, CSS an
 | `assets/site.css`, `assets/site.js` | The look of every page, the language, the menu, the search on the FAQ page |
 | `assets/flit.css`, `assets/flit.js` | A simulation of the app: the tour on the home page and the [demo](https://3mmajestic.github.io/MOST-Website/demo/). Nothing real is read or sent |
 | `assets/download.js`, `assets/risk.js` | The newest builds from GitHub, the check of a downloaded file (it is read only in the browser) and the warning before a download |
+| `download/*.ipa` | The iPhone test version and its SHA-256. Its version, date, size and checksum are written in `assets/download.js` |
 | `assets/qr-android.svg` | The QR code that opens the Android download on a phone |
 | `assets/icons.svg` | Icons, the same as in the apps |
 | `404.html` | Shown for an address that does not exist, so its links start with `/MOST-Website/` |

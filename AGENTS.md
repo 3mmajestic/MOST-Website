@@ -14,9 +14,9 @@ To repozytorium zawiera stronę Flit (dawniej MOST). Kod aplikacji i pełne zasa
 ## Treść
 
 - Każdy tekst w dwóch językach: `data-en` i `data-pl`. README też po polsku i angielsku.
-- Pisz tylko to, co jest prawdą w wydanej wersji. Wersje rozwojowe, brak audytu i prototyp na iPhone’a nazywaj wprost.
+- Pisz tylko to, co jest prawdą w wydanej wersji. Wersje beta, brak audytu i wersję testową na iPhone’a nazywaj wprost.
 - Nie pokazuj syntetycznych benchmarków.
-- Wersje, devlogi, FAQ, plan i liczby testów zmienia się ręcznie. Linki do pobrania biorą się z wydań na GitHubie.
+- Wersje, devlogi, FAQ, plan i liczby testów zmienia się ręcznie. Linki do pobrania biorą się z wydań na GitHubie. Wyjątek to iPhone: plik IPA i jego `.sha256` leżą w `download/`, a wersję, datę, rozmiar i sumę zmienia się w `IPHONE` w `assets/download.js`.
 - Nazwy MOST w adresach, plikach wydań i nazwach repozytoriów zostają.
 
 ## Kod
