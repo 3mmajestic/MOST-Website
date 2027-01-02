@@ -15,8 +15,8 @@ const day=iso=>{const at=new Date(iso);return isNaN(at)?'':at.toLocaleDateString
 const builds={},sums=new Map();
 const agent=navigator.userAgent,phone=/android|iphone|ipad|ipod/i.test(agent);
 // The iPhone build is a file of this website, not a release on GitHub.
-const IPHONE={version:'0.3.40',build:'52',date:'2026-12-26',size:9069638,file:'MOST-iOS-0.3.40-b52-unsigned.ipa',
-  sum:'611b7f68a359b8b21c00bbff11b4a9ae88ef32bfec823138b69dbcd21932ce45'};
+const IPHONE={version:'0.4.0-beta',build:'53',date:'2026-12-30',size:9070193,file:'MOST-iOS-0.4.0-beta-b53-unsigned.ipa',
+  sum:'4fb7a834b526d78176199dfb22370f99ec88fb231bd43a914ba7a6770bcfc7ba'};
 let asked=null,over=false,shown='windows',missingSum=false;
 
 function remember(digest,info){
@@ -139,7 +139,7 @@ const installing=os=>`<section class="tile article"><h2 ${T('Installing','Instal
 function drawPhone(){
   const {version,build,date,size:bytes,file}=IPHONE,[tone,glyph]=LOOK.ios;
   box.innerHTML=`<section class="tile main ${tone}">${icon(glyph,'art ln')}<h2>iPhone</h2><p class="lead">${say('Test version','Wersja testowa')} ${version}, build ${build}<br>${day(date)}, ${size(bytes)}</p>
-    <p ${T('It works on a real iPhone, apart from a few bugs we are still fixing.','Działa na prawdziwym iPhonie, oprócz kilku błędów, które jeszcze poprawiamy.')}></p>
+    <p ${T('It works on a real iPhone. We haven’t tested it with Linux, older iOS versions or an iPad yet.','Działa na prawdziwym iPhonie. Nie sprawdziliśmy jeszcze połączenia z Linuksem, starszych wersji iOS ani iPada.')}></p>
     <a class="big dl-button" href="${file}" download>${icon('received')}<span ${T('Download the IPA','Pobierz IPA')}></span></a>
     <div class="links"><a href="${file}.sha256" ${T('SHA-256 checksum','Suma SHA-256')}></a><a href="../devlog/ios/" ${T('iPhone devlog','Dziennik iPhone’a')}></a></div></section>
     ${installing('ios')}`;
