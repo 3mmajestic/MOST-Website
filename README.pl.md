@@ -28,7 +28,7 @@ Flit to rozwijana aplikacja, która przesyła pliki i tekst prosto między Windo
 | Szyfrowanie, zaufane urządzenia, parowanie przez QR | Działa; bez niezależnego audytu bezpieczeństwa |
 | Windows i Android | Wersje beta |
 | Linux | Wersja beta. W próbach właściciela projektu wersja 0.1.0-dev (build 1) przesłała dane w obie strony między Linuksem a telefonem z Androidem oraz komputerem z Windows. |
-| iPhone | Wersja testowa 0.3.40 (build 52). Na iPhonie właściciela projektu działa wszystko oprócz kilku błędów. Bez prób z Linuksem. Plik IPA podpisujesz i instalujesz samodzielnie; nie ma daty stabilnego wydania. |
+| iPhone | Wersja testowa 0.4.0-beta (build 53). Działa na iPhonie właściciela projektu z systemem iOS 26. Bez prób z Linuksem, starszym iOS i iPadem. Plik IPA podpisujesz i instalujesz samodzielnie; nie ma daty stabilnego wydania. |
 | Kod źródłowy | Publiczny w [Flit](https://github.com/3mmajestic/Flit), MIT |
 
 Windows 0.4.0-beta i Android 0.4.0-beta mają GUI 3.0, nowy wygląd z kafli. Po zerwaniu połączenia odebrana część jest trzymana do 24 godzin: wyślij ten sam plik ponownie, a ruszy od miejsca przerwania.
